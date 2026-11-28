@@ -1,280 +1,1426 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mickey Lafa - Spotify Status</title>
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#080b18">
+<title>Mickey Lafa | Premium Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
+:root {
+    --bg: #080b18;
+    --blue: #55c7ff;
+    --purple: #a78bfa;
+    --pink: #ff79c6;
+    --glass: rgba(16,20,39,.78);
+    --white: #fff;
+    --muted: #aab2c8;
+}
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
+    background: var(--bg);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 15px;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.video-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(79,70,229,.25),transparent 45%),
+        radial-gradient(circle at 80% 80%,rgba(0,174,255,.2),transparent 45%),
+        rgba(4,7,19,.77);
+    z-index: -2;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: .8;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translate(25px,110vh); opacity: 0; }
+}
+
+.shooting-star {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg,white,transparent);
+    animation: shoot 1.4s linear forwards;
+}
+
+@keyframes shoot {
+    to { transform: translate(-350px,350px); opacity: 0; }
+}
+
+/* LANDING */
+
+#landing-page {
+    position: fixed;
+    inset: 0;
+    background: rgba(3,5,15,.97);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    cursor: pointer;
+    transition: .8s;
+}
+
+.landing-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+    color: var(--blue);
+    filter: drop-shadow(0 0 20px var(--blue));
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.12); }
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    width: 100%;
+    max-width: 490px;
+    position: relative;
+    z-index: 2;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.5),
+        0 0 35px rgba(85,199,255,.1);
+    animation: appear .9s ease;
+    transition: transform .2s;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.banner {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    mask-image: linear-gradient(to bottom,black 65%,transparent 100%);
+}
+
+.avatar-container {
     display: flex;
     justify-content: center;
-    align-items: center;
-    background: #080b12;
-    color: white;
-    font-family: Arial, sans-serif;
-    padding: 20px;
+    margin-top: -75px;
+    position: relative;
+    z-index: 2;
 }
 
-.spotify-card {
+.avatar-wrapper {
+    width: 135px;
+    height: 135px;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,var(--blue),var(--purple),var(--pink),var(--blue));
+    background-size: 300% 300%;
+    animation: gradient 5s linear infinite;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(85,199,255,.4);
+}
+
+@keyframes gradient {
+    to { background-position: 300% 300%; }
+}
+
+.avatar-inner {
     width: 100%;
-    max-width: 420px;
-    padding: 20px;
-    border-radius: 18px;
-    background: rgba(25, 25, 32, 0.95);
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #121629;
+    background: #151a2e;
 }
 
-.spotify-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: bold;
-    color: #1ed760;
-    margin-bottom: 18px;
-}
-
-.spotify-live {
-    animation: blink 1.5s infinite;
-}
-
-.spotify-content {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-#albumCover {
-    width: 85px;
-    height: 85px;
-    border-radius: 12px;
+.avatar {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    background: #333;
+    display: none;
 }
 
-.spotify-info {
+.avatar.active {
+    display: block;
+    animation: appear .5s;
+}
+
+.info {
+    text-align: center;
+    padding: 15px 20px 20px;
+}
+
+.info h1 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    background: linear-gradient(90deg,#fff,var(--blue),var(--purple));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* STATUS */
+
+.status-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.status-badge,
+.spotify-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    max-width: 95%;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #9299a8;
+    flex-shrink: 0;
+}
+
+.status-online { color: #53e89a; }
+.status-online .status-dot {
+    background: #53e89a;
+    box-shadow: 0 0 12px #53e89a;
+}
+
+.status-idle { color: #f6ca5a; }
+.status-idle .status-dot { background: #f6ca5a; }
+
+.status-dnd { color: #ff6868; }
+.status-dnd .status-dot { background: #ff6868; }
+
+.status-offline { color: #9da3b5; }
+
+.spotify-badge {
+    display: none;
+    color: #1ed760;
+    border-color: rgba(30,215,96,.25);
+    max-width: 100%;
+}
+
+.spotify-cover {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.spotify-details {
     min-width: 0;
-    flex: 1;
+    text-align: left;
 }
 
-.spotify-info h3 {
-    font-size: 16px;
-    margin: 0 0 7px;
-    overflow-wrap: anywhere;
+.spotify-details strong,
+.spotify-details small {
+    display: block;
+    max-width: 245px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.spotify-info p {
-    font-size: 13px;
-    color: #bbb;
-    margin: 0 0 6px;
-    overflow-wrap: anywhere;
+.spotify-details small {
+    color: #aab2c8;
+    font-size: 10px;
 }
 
-.spotify-info small {
-    font-size: 11px;
-    color: #888;
-}
-
-.spotify-progress {
-    margin-top: 20px;
-}
-
-.progress-bar {
+.spotify-progress-wrap {
     width: 100%;
-    height: 5px;
-    background: #444;
+    margin-top: 7px;
+}
+
+.spotify-progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,.14);
     border-radius: 10px;
     overflow: hidden;
 }
 
-#progressFill {
+#spotify-progress-fill {
     width: 0%;
     height: 100%;
     background: #1ed760;
     border-radius: 10px;
-    transition: width 0.8s linear;
+    transition: width .8s linear;
 }
 
-.spotify-time {
+.spotify-time-row {
     display: flex;
     justify-content: space-between;
-    margin-top: 8px;
-    color: #aaa;
-    font-size: 11px;
+    gap: 8px;
+    margin-top: 4px;
+    color: #8991a8;
+    font-size: 9px;
 }
 
-.spotify-footer {
+/* LINKS */
+
+.links-container {
+    padding: 0 25px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.13);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn i {
+    color: var(--blue);
+    font-size: 17px;
+}
+
+.btn:hover {
+    background: linear-gradient(90deg,rgba(85,199,255,.18),rgba(167,139,250,.18));
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px rgba(85,199,255,.12);
+}
+
+/* PROFILE HIGHLIGHTS — non-music replacement */
+.profile-highlights {
+    margin: 0 25px 22px;
+    padding: 17px 18px;
+    border-radius: 18px;
+    background: linear-gradient(120deg,rgba(85,199,255,.09),rgba(167,139,250,.10));
+    border: 1px solid rgba(255,255,255,.13);
+}
+
+.highlights-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.highlights-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #e8edff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.highlights-title i { color: var(--blue); }
+
+.highlights-tag {
+    color: #9da8c4;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+}
+
+.highlight-item {
+    min-width: 0;
     text-align: center;
-    margin-top: 16px;
-    color: #777;
-    font-size: 11px;
+    padding: 12px 5px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.07);
 }
 
-@keyframes blink {
-    50% { opacity: 0.35; }
+.highlight-item i {
+    display: block;
+    color: var(--blue);
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.highlight-item strong {
+    display: block;
+    color: #f1f4ff;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.highlight-item small {
+    display: block;
+    color: #8991a8;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(8px);
+    overflow-y: auto;
+    padding: 25px 10px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 560px;
+    margin: 20px auto;
+    background: #11172a;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 24px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 20px 80px rgba(0,0,0,.5);
+    animation: appear .3s;
+}
+
+.modal-content h3 {
+    text-align: center;
+    margin-bottom: 18px;
+    color: white;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #aab2c8;
+}
+
+.close-btn:hover { color: white; }
+
+.qr-wrap {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.qr-box {
+    flex: 1;
+    text-align: center;
+}
+
+.qr-box h4 {
+    font-size: 13px;
+    margin-bottom: 9px;
+    color: var(--muted);
+}
+
+.qr-img {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 12px;
+    background: white;
+    padding: 5px;
+}
+
+.section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.section h4 {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 13px;
+    color: #e4e9ff;
+}
+
+/* VISITOR */
+
+.visitor-counter-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg,rgba(85,199,255,.12),rgba(167,139,250,.12));
+    padding: 14px;
+    border-radius: 14px;
+    margin-top: 18px;
+    font-size: 13px;
+    border: 1px solid rgba(85,199,255,.2);
+}
+
+.visitor-count-number {
+    font-weight: 700;
+    color: var(--blue);
+    font-size: 18px;
+}
+
+/* UPLOAD */
+
+.upload-box {
+    background: rgba(255,255,255,.04);
+    border: 1px dashed rgba(255,255,255,.25);
+    padding: 17px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.upload-box input {
+    width: 100%;
+    color: #ddd;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.action-btn {
+    border: none;
+    background: linear-gradient(90deg,#2589e9,#7863ee);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.action-btn:hover { filter: brightness(1.2); }
+
+/* GUESTBOOK */
+
+.guestbook-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+    width: 100%;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 12px;
+    padding: 12px;
+    color: white;
+    outline: none;
+    font-size: 12px;
+}
+
+.guestbook-form input:focus,
+.guestbook-form textarea:focus {
+    border-color: var(--blue);
+}
+
+.guestbook-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.guestbook-form input::placeholder,
+.guestbook-form textarea::placeholder {
+    color: #8991a8;
+}
+
+.guestbook-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-height: 230px;
+    overflow-y: auto;
+    margin-top: 13px;
+}
+
+.guestbook-msg-item {
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 12px;
+    border-radius: 12px;
+    word-break: break-word;
+}
+
+.msg-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--blue);
+    margin-bottom: 5px;
+}
+
+.msg-time {
+    font-size: 10px;
+    color: #8991a8;
+}
+
+.msg-body {
+    font-size: 12px;
+    color: #e0e5f3;
+    white-space: pre-wrap;
+}
+
+.status-message {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 9px;
+    min-height: 18px;
+}
+
+.footer {
+    text-align: center;
+    color: #8991a8;
+    font-size: 10px;
+    padding: 0 15px 20px;
+}
+
+@media(max-width:480px) {
+    body { padding: 20px 12px; }
+    .profile-card { border-radius: 23px; }
+    .banner { height: 165px; }
+    .info h1 { font-size: 24px; }
+    .qr-wrap { flex-direction: column; align-items: center; }
+    .qr-box { width: 100%; }
+    .qr-img { max-width: 190px; }
+    .modal-content { padding: 22px 16px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="spotify-card">
+<!-- BACKGROUND -->
+<video autoplay loop muted playsinline class="video-bg">
+    <source src="klza.mp4" type="video/mp4">
+</video>
+<div class="background-overlay"></div>
+<div id="particles"></div>
 
-    <div class="spotify-header">
-        <span>♫ NOW PLAYING</span>
-        <span class="spotify-live">● LIVE</span>
-    </div>
+<!-- LANDING -->
+<div id="landing-page" onclick="startExperience()">
+    <div class="landing-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+    <h2>แตะเพื่อเข้าสู่หน้าโปรไฟล์</h2>
+    <p style="font-size:12px;color:#aab2c8;margin-top:10px;">
+        Miss You 🥺💓
+    </p>
+    <p style="font-size:10px;color:#68738c;margin-top:25px;">
+        CLICK TO ENTER
+    </p>
+</div>
 
-    <div class="spotify-content">
-        <img id="albumCover" alt="Album Cover">
+<!-- PROFILE -->
+<main class="profile-card" id="profileCard">
 
-        <div class="spotify-info">
-            <h3 id="songName">กำลังโหลด...</h3>
-            <p id="artistName">Spotify</p>
-            <small id="albumName">กำลังตรวจสอบสถานะ</small>
+    <img
+        src="https://i.postimg.cc/gkTStmCG/A6EBA815-3650-4D1B-B91F-616C6EE167DC.gif"
+        class="banner"
+        alt="Mickey Banner"
+        referrerpolicy="no-referrer"
+    >
+
+    <div class="avatar-container">
+        <div class="avatar-wrapper" onclick="nextProfileImage()">
+            <div class="avatar-inner" id="avatar-wrapper"></div>
         </div>
     </div>
 
-    <div class="spotify-progress">
-        <div class="progress-bar">
-            <div id="progressFill"></div>
-        </div>
+    <div class="info">
+        <h1>Mickey Lafa</h1>
+        <p>Welcome to my profile</p>
+        <p>DEV: IBO / 𝗥𝗘𝗖𝗬𝗖𝗟𝗘 / Spiral X Community / Moni Shop</p>
 
-        <div class="spotify-time">
-            <span id="currentTime">0:00</span>
-            <span id="duration">0:00</span>
+        <div class="status-container">
+
+            <div id="status-badge" class="status-badge status-offline">
+                <div class="status-dot"></div>
+                <span id="status-text">กำลังเชื่อมต่อ Discord...</span>
+            </div>
+
+            <div id="spotify-badge" class="spotify-badge">
+                <img id="spotify-cover" class="spotify-cover" src="" alt="Spotify album cover">
+                <div class="spotify-details" style="flex:1;">
+                    <strong id="spotify-text">กำลังฟังเพลง...</strong>
+                    <small id="spotify-artist">กำลังโหลด...</small>
+                    <small id="spotify-album" style="color:#8991a8;">Spotify</small>
+                    <div class="spotify-progress-wrap">
+                        <div class="spotify-progress-track">
+                            <div id="spotify-progress-fill"></div>
+                        </div>
+                        <div class="spotify-time-row">
+                            <span id="spotify-current-time">00:00</span>
+                            <span id="spotify-duration">00:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
-    <div class="spotify-footer">
-        Powered by Discord & Lanyard
+    <!-- PROFILE HIGHLIGHTS -->
+    <section class="profile-highlights">
+        <div class="highlights-top">
+            <span class="highlights-title"><i class="fa-solid fa-sparkles"></i> PROFILE HIGHLIGHTS</span>
+            <span class="highlights-tag">ABOUT ME</span>
+        </div>
+        <div class="highlights-grid">
+            <div class="highlight-item">
+                <i class="fa-solid fa-code"></i>
+                <strong>DEVELOPER</strong>
+                <small>Web & Code</small>
+            </div>
+            <div class="highlight-item">
+                <i class="fa-solid fa-users"></i>
+                <strong>COMMUNITY</strong>
+                <small>Connect & Share</small>
+            </div>
+            <div class="highlight-item">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <strong>CREATIVE</strong>
+                <small>Ideas & Design</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINKS -->
+    <div class="links-container">
+
+        <a href="https://discord.gg/pWqKRhnR5W" target="_blank" rel="noopener noreferrer" class="btn">
+            <i class="fa-brands fa-discord"></i>
+            Mickey Shop
+        </a>
+
+        <a href="https://www.tiktok.com/@mickey019191" target="_blank" rel="noopener noreferrer" class="btn">
+            <i class="fa-brands fa-tiktok"></i>
+            TikTok
+        </a>
+
+        <a href="https://www.instagram.com/uup_zze12" target="_blank" rel="noopener noreferrer" class="btn">
+            <i class="fa-brands fa-instagram"></i>
+            Instagram
+        </a>
+
+        <button class="btn" onclick="openModal()">
+            <i class="fa-solid fa-ticket"></i>
+            ช่องทางโดเนท & สมุดเยี่ยมข้อความ
+        </button>
+
     </div>
 
+    <div class="footer">
+        © 2026 Mickey Lafa. All Rights Reserved.
+        <br>Designed with ❤️
+    </div>
+
+</main>
+
+<!-- DONATE MODAL -->
+<div id="donateModal" class="modal">
+    <div class="modal-content">
+
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+
+        <h3><i class="fa-solid fa-heart" style="color:#ff79c6"></i> ช่องทางโดเนท</h3>
+
+        <div class="qr-wrap">
+
+            <div class="qr-box">
+                <h4>ทรูมันนี่</h4>
+                <img
+                    src="https://i.postimg.cc/K8wDxvmS/IMG-1010.jpg"
+                    class="qr-img"
+                    alt="TrueMoney QR"
+                    referrerpolicy="no-referrer"
+                >
+            </div>
+
+            <div class="qr-box">
+                <h4>ธนาคาร</h4>
+                <img
+                    src="https://i.postimg.cc/wTdKTgTJ/IMG-1008.jpg"
+                    class="qr-img"
+                    alt="Bank QR"
+                    referrerpolicy="no-referrer"
+                >
+            </div>
+
+        </div>
+
+        <!-- VISITOR -->
+        <div class="visitor-counter-box">
+            <span><i class="fa-solid fa-eye"></i> ยอดผู้เข้าชมโปรไฟล์</span>
+            <span class="visitor-count-number" id="visitor-count">0</span>
+        </div>
+
+        <!-- SLIP -->
+        <div class="section">
+            <h4><i class="fa-solid fa-receipt"></i> ส่งสลิปยืนยันการโอนเงิน</h4>
+
+            <div class="upload-box">
+                <input type="file" id="slip-file" accept="image/*">
+                <button class="action-btn" onclick="uploadAndVerifySlip()">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    ตรวจสอบและบันทึกสลิป
+                </button>
+            </div>
+
+            <div id="upload-status" class="status-message"></div>
+        </div>
+
+        <!-- GUESTBOOK -->
+        <div class="section">
+            <h4><i class="fa-solid fa-book-open"></i> ฝากข้อความถึง Mickey Lafa</h4>
+
+            <div class="guestbook-form">
+                <input
+                    type="text"
+                    id="gb-name"
+                    maxlength="40"
+                    placeholder="ชื่อของคุณ..."
+                >
+
+                <textarea
+                    id="gb-message"
+                    maxlength="500"
+                    placeholder="พิมพ์ข้อความหรือโน้ตถึงที่นี่..."
+                ></textarea>
+
+                <button class="action-btn" onclick="sendGuestbookMessage()">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    ส่งข้อความ
+                </button>
+            </div>
+
+            <div id="gb-status" class="status-message"></div>
+
+            <div id="guestbook-list" class="guestbook-list">
+                <div style="text-align:center;color:#8991a8;font-size:12px;">
+                    กำลังโหลดข้อความ...
+                </div>
+            </div>
+        </div>
+
+        <p style="text-align:center;font-size:11px;color:#8991a8;margin-top:20px;">
+            ขอบคุณสำหรับการสนับสนุนครับ ❤️
+        </p>
+
+    </div>
 </div>
 
 <script>
+/* =====================================
+   CONFIGURATION
+===================================== */
+
 const DISCORD_USER_ID = "1238721926965493830";
 
-const el = {
-    cover: document.getElementById("albumCover"),
-    song: document.getElementById("songName"),
-    artist: document.getElementById("artistName"),
-    album: document.getElementById("albumName"),
-    progress: document.getElementById("progressFill"),
-    current: document.getElementById("currentTime"),
-    duration: document.getElementById("duration")
-};
+const landing = document.getElementById("landing-page");
 
-let currentTrack = null;
-let startedAt = 0;
-let endedAt = 0;
-let requestInProgress = false;
+let discordSocket = null;
+let heartbeatInterval = null;
+let reconnectTimer = null;
+let reconnectDelay = 3000;
+let currentSpotifyEnd = 0;
+let currentSpotifyStart = 0;
+let currentSpotifyTrack = null;
+let currentImgIndex = 0;
+let profileInterval = null;
 
-function formatTime(ms) {
-    const seconds = Math.floor(ms / 1000);
-    const minutes = Math.floor(seconds / 60);
+/* =====================================
+   SNOW AND SHOOTING STARS
+===================================== */
 
-    return minutes + ":" +
-        String(seconds % 60).padStart(2, "0");
+const particleContainer = document.getElementById("particles");
+
+function createSnow() {
+    if (particleContainer.childElementCount > 100) return;
+
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+
+    const size = Math.random() * 4 + 2;
+
+    snow.style.left = Math.random() * window.innerWidth + "px";
+    snow.style.width = size + "px";
+    snow.style.height = size + "px";
+    snow.style.animationDuration = (Math.random() * 4 + 3) + "s";
+
+    particleContainer.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 7500);
 }
 
-function resetSpotify(message) {
-    currentTrack = null;
+function createShootingStar() {
+    if (particleContainer.childElementCount > 100) return;
 
-    el.song.textContent = message;
-    el.artist.textContent = "Spotify";
-    el.album.textContent = "No music playing";
-    el.cover.removeAttribute("src");
-    el.progress.style.width = "0%";
-    el.current.textContent = "0:00";
-    el.duration.textContent = "0:00";
+    const star = document.createElement("div");
+    star.className = "shooting-star";
+
+    star.style.top = Math.random() * (window.innerHeight / 2) + "px";
+    star.style.left = window.innerWidth + Math.random() * 100 + "px";
+    star.style.width = Math.random() * 80 + 50 + "px";
+
+    particleContainer.appendChild(star);
+
+    setTimeout(() => star.remove(), 1600);
 }
 
-async function updateSpotify() {
-    if (requestInProgress) return;
-    requestInProgress = true;
+setInterval(createSnow, 220);
+setInterval(createShootingStar, 3000);
+
+/* =====================================
+   DISCORD + SPOTIFY WEBSOCKET
+===================================== */
+
+function updateDiscordStatus(status) {
+    const badge = document.getElementById("status-badge");
+    const text = document.getElementById("status-text");
+
+    const statusMap = {
+        online: ["status-online", "ออนไลน์"],
+        idle: ["status-idle", "ไม่อยู่"],
+        dnd: ["status-dnd", "ห้ามรบกวน"],
+        offline: ["status-offline", "ออฟไลน์"]
+    };
+
+    const current = statusMap[status] || statusMap.offline;
+
+    badge.className = "status-badge " + current[0];
+    text.textContent = current[1];
+}
+
+function updateSpotify(data) {
+    const badge = document.getElementById("spotify-badge");
+    const spotify = data?.spotify;
+
+    if (!data?.listening_to_spotify || !spotify) {
+        badge.style.display = "none";
+        currentSpotifyTrack = null;
+        currentSpotifyEnd = 0;
+        currentSpotifyStart = 0;
+        document.getElementById("spotify-progress-fill").style.width = "0%";
+        document.getElementById("spotify-current-time").textContent = "00:00";
+        document.getElementById("spotify-duration").textContent = "00:00";
+        return;
+    }
+
+    const trackKey = [spotify.track_id, spotify.song, spotify.artist].join("|");
+    document.getElementById("spotify-text").textContent = spotify.song || "Unknown Song";
+    document.getElementById("spotify-artist").textContent = spotify.artist || "Unknown Artist";
+    document.getElementById("spotify-album").textContent = spotify.album || "Spotify";
+
+    const cover = document.getElementById("spotify-cover");
+    const coverUrl = spotify.album_art_url || "";
+    if (cover.src !== coverUrl) cover.src = coverUrl;
+    cover.style.display = coverUrl ? "block" : "none";
+
+    // Update timestamps only when the track changes, avoiding progress jumps.
+    if (currentSpotifyTrack !== trackKey) {
+        currentSpotifyTrack = trackKey;
+        currentSpotifyStart = spotify.timestamps?.start || 0;
+        currentSpotifyEnd = spotify.timestamps?.end || 0;
+    }
+
+    badge.style.display = "inline-flex";
+    updateSpotifyProgress();
+}
+
+function updateSpotifyProgress() {
+    const fill = document.getElementById("spotify-progress-fill");
+    const currentLabel = document.getElementById("spotify-current-time");
+    const durationLabel = document.getElementById("spotify-duration");
+
+    if (!currentSpotifyStart || !currentSpotifyEnd || currentSpotifyEnd <= currentSpotifyStart) {
+        fill.style.width = "0%";
+        currentLabel.textContent = "00:00";
+        durationLabel.textContent = "00:00";
+        return;
+    }
+
+    const totalMs = currentSpotifyEnd - currentSpotifyStart;
+    const elapsedMs = Math.max(0, Math.min(Date.now() - currentSpotifyStart, totalMs));
+    const toTime = (ms) => {
+        const totalSeconds = Math.floor(ms / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    };
+
+    fill.style.width = `${(elapsedMs / totalMs) * 100}%`;
+    currentLabel.textContent = toTime(elapsedMs);
+    durationLabel.textContent = toTime(totalMs);
+}
+
+setInterval(updateSpotifyProgress, 1000);
+
+function connectDiscord() {
+    if (discordSocket &&
+        (discordSocket.readyState === WebSocket.OPEN ||
+         discordSocket.readyState === WebSocket.CONNECTING)) {
+        return;
+    }
 
     try {
-        const response = await fetch(
-            "https://api.lanyard.rest/v1/users/" +
-            DISCORD_USER_ID
-        );
+        discordSocket = new WebSocket("wss://api.lanyard.rest/socket");
+    } catch (error) {
+        scheduleDiscordReconnect();
+        return;
+    }
 
-        if (!response.ok) {
-            throw new Error("ไม่สามารถเชื่อมต่อ Lanyard ได้");
+    discordSocket.onmessage = (event) => {
+        try {
+            const packet = JSON.parse(event.data);
+
+            // Lanyard sends Hello first. Subscribe only after receiving it.
+            if (packet.op === 1) {
+                const heartbeat = packet.d?.heartbeat_interval;
+                if (heartbeat) {
+                    clearInterval(heartbeatInterval);
+                    heartbeatInterval = setInterval(() => {
+                        if (discordSocket?.readyState === WebSocket.OPEN) {
+                            discordSocket.send(JSON.stringify({ op: 3 }));
+                        }
+                    }, heartbeat);
+                }
+
+                if (discordSocket?.readyState === WebSocket.OPEN) {
+                    discordSocket.send(JSON.stringify({
+                        op: 2,
+                        d: { subscribe_to_id: DISCORD_USER_ID }
+                    }));
+                }
+                return;
+            }
+
+            if (packet.op === 0 && packet.d) {
+                const data = packet.d;
+                updateDiscordStatus(data.discord_status || "offline");
+                updateSpotify(data);
+            }
+        } catch (error) {
+            console.error("Discord data error:", error);
+        }
+    };
+
+    discordSocket.onopen = () => {
+        reconnectDelay = 3000;
+    };
+
+    discordSocket.onerror = () => {
+        updateDiscordStatus("offline");
+    };
+
+    discordSocket.onclose = () => {
+        clearInterval(heartbeatInterval);
+        discordSocket = null;
+        updateDiscordStatus("offline");
+        updateSpotify({ listening_to_spotify: false });
+        scheduleDiscordReconnect();
+    };
+}
+
+function scheduleDiscordReconnect() {
+    if (reconnectTimer) return;
+
+    reconnectTimer = setTimeout(() => {
+        reconnectTimer = null;
+        connectDiscord();
+    }, reconnectDelay);
+
+    reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+}
+
+connectDiscord();
+
+/* =====================================
+   VISITOR COUNTER
+===================================== */
+
+function updateVisitorCount() {
+    try {
+        let views = Number(localStorage.getItem("real_profile_views"));
+
+        if (!Number.isFinite(views) || views < 0) {
+            views = 0;
         }
 
-        const result = await response.json();
-
-        if (!result.success) {
-            throw new Error("ไม่พบ Discord User");
+        // Count once per browser session
+        if (!sessionStorage.getItem("mickey_profile_visited")) {
+            views++;
+            localStorage.setItem("real_profile_views", String(views));
+            sessionStorage.setItem("mickey_profile_visited", "1");
         }
 
-        const spotify = result.data?.spotify;
-
-        if (!spotify) {
-            resetSpotify("ไม่ได้กำลังฟังเพลง");
-            return;
-        }
-
-        const trackKey = [
-            spotify.track_id,
-            spotify.song,
-            spotify.artist
-        ].join("|");
-
-        if (currentTrack !== trackKey) {
-            currentTrack = trackKey;
-
-            el.song.textContent = spotify.song;
-            el.artist.textContent = spotify.artist;
-            el.album.textContent = spotify.album;
-            el.cover.src = spotify.album_art_url;
-
-            startedAt = spotify.timestamps?.start || Date.now();
-            endedAt = spotify.timestamps?.end || 0;
-        }
-
-        updateProgress();
+        document.getElementById("visitor-count").textContent = views;
 
     } catch (error) {
-        console.error("Spotify:", error);
-        el.album.textContent = "เชื่อมต่อ Spotify ไม่สำเร็จ";
-    } finally {
-        requestInProgress = false;
+        document.getElementById("visitor-count").textContent = "-";
     }
 }
 
-function updateProgress() {
-    if (!currentTrack || !endedAt || !startedAt) return;
+updateVisitorCount();
 
-    const total = endedAt - startedAt;
-    const elapsed = Math.max(
-        0,
-        Math.min(Date.now() - startedAt, total)
-    );
+/* =====================================
+   SLIP VERIFICATION
+===================================== */
 
-    const percent = total > 0
-        ? (elapsed / total) * 100
-        : 0;
+async function uploadAndVerifySlip() {
+    const fileInput = document.getElementById("slip-file");
+    const statusDiv = document.getElementById("upload-status");
 
-    el.progress.style.width = percent + "%";
-    el.current.textContent = formatTime(elapsed);
-    el.duration.textContent = formatTime(total);
+    const file = fileInput.files[0];
+
+    if (!file) {
+        statusDiv.style.color = "#ff6868";
+        statusDiv.textContent = "กรุณาเลือกรูปสลิปก่อนครับ";
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        statusDiv.style.color = "#ff6868";
+        statusDiv.textContent = "กรุณาเลือกไฟล์รูปภาพเท่านั้น";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        statusDiv.style.color = "#ff6868";
+        statusDiv.textContent = "ไฟล์มีขนาดใหญ่เกิน 5 MB";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("slip", file);
+
+    statusDiv.style.color = "#55c7ff";
+    statusDiv.textContent = "กำลังตรวจสอบสลิป...";
+
+    try {
+        const response = await fetch("/api/verify-slip", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "ไม่สามารถตรวจสอบสลิปได้");
+        }
+
+        if (data.success) {
+            statusDiv.style.color = "#53e89a";
+            statusDiv.textContent =
+                `สำเร็จ! โอนจาก: ${data.senderName} จำนวน ${data.amount} บาท`;
+
+            fileInput.value = "";
+        } else {
+            statusDiv.style.color = "#ff6868";
+            statusDiv.textContent =
+                "ตรวจสอบไม่ผ่าน: " + (data.message || "กรุณาตรวจสอบข้อมูล");
+        }
+
+    } catch (error) {
+        statusDiv.style.color = "#ff6868";
+        statusDiv.textContent =
+            "ไม่สามารถเชื่อมต่อระบบตรวจสอบสลิปได้: " + error.message;
+    }
 }
 
-updateSpotify();
+/* =====================================
+   GUESTBOOK - LOCAL STORAGE
+===================================== */
 
-setInterval(updateSpotify, 5000);
-setInterval(updateProgress, 1000);
+const DEFAULT_MESSAGES = [
+    {
+        id: "1",
+        name: "Mickey Lafa",
+        message: "ยินดีต้อนรับสู่หน้าโปรไฟล์ครับ ฝากข้อความไว้ได้เลยนะ!",
+        date: new Date().toISOString()
+    }
+];
+
+function loadMessages() {
+    try {
+        const saved = localStorage.getItem("guestbook_messages");
+
+        if (!saved) return [...DEFAULT_MESSAGES];
+
+        const messages = JSON.parse(saved);
+
+        if (!Array.isArray(messages)) return [...DEFAULT_MESSAGES];
+
+        return messages;
+    } catch (error) {
+        return [...DEFAULT_MESSAGES];
+    }
+}
+
+let mockMessages = loadMessages();
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function renderMessages(messages) {
+    const list = document.getElementById("guestbook-list");
+
+    if (!messages || messages.length === 0) {
+        list.innerHTML =
+            '<div style="text-align:center;color:#8991a8;font-size:12px;">ยังไม่มีข้อความ ทิ้งไว้เป็นคนแรกเลย!</div>';
+        return;
+    }
+
+    list.innerHTML = messages.map(item => {
+        const date = new Date(item.date);
+
+        return `
+            <div class="guestbook-msg-item">
+                <div class="msg-header">
+                    <span>${escapeHtml(item.name)}</span>
+                    <span class="msg-time">
+                        ${Number.isNaN(date.getTime()) ? "" : escapeHtml(date.toLocaleDateString("th-TH"))}
+                    </span>
+                </div>
+                <div class="msg-body">${escapeHtml(item.message)}</div>
+            </div>
+        `;
+    }).join("");
+}
+
+function fetchGuestbookMessages() {
+    mockMessages = loadMessages();
+    renderMessages(mockMessages);
+}
+
+function addMockMessage(name, message) {
+    mockMessages.unshift({
+        id: Date.now().toString(),
+        name: name,
+        message: message,
+        date: new Date().toISOString()
+    });
+
+    // Keep storage size manageable
+    mockMessages = mockMessages.slice(0, 100);
+
+    localStorage.setItem(
+        "guestbook_messages",
+        JSON.stringify(mockMessages)
+    );
+
+    renderMessages(mockMessages);
+}
+
+async function sendGuestbookMessage() {
+    const nameInput = document.getElementById("gb-name");
+    const msgInput = document.getElementById("gb-message");
+    const statusDiv = document.getElementById("gb-status");
+
+    const name = nameInput.value.trim();
+    const message = msgInput.value.trim();
+
+    if (!name || !message) {
+        statusDiv.style.color = "#ff6868";
+        statusDiv.textContent = "กรุณากรอกชื่อและข้อความให้ครบถ้วนครับ";
+        return;
+    }
+
+    if (name.length > 40 || message.length > 500) {
+        statusDiv.style.color = "#ff6868";
+        statusDiv.textContent = "ข้อความยาวเกินกำหนด";
+        return;
+    }
+
+    try {
+        addMockMessage(name, message);
+
+        statusDiv.style.color = "#53e89a";
+        statusDiv.textContent = "ส่งข้อความสำเร็จ!";
+
+        nameInput.value = "";
+        msgInput.value = "";
+
+    } catch (error) {
+        statusDiv.style.color = "#ff6868";
+        statusDiv.textContent = "บันทึกข้อความไม่สำเร็จ";
+    }
+}
+
+/* Sync local guestbook across tabs */
+window.addEventListener("storage", (event) => {
+    if (event.key === "guestbook_messages") {
+        mockMessages = loadMessages();
+        renderMessages(mockMessages);
+    }
+
+    if (event.key === "real_profile_views") {
+        document.getElementById("visitor-count").textContent =
+            event.newValue || "0";
+    }
+});
+
+/* =====================================
+   PROFILE IMAGE SLIDER
+===================================== */
+
+const profileImages = [
+    "https://i.postimg.cc/9QkTt6gk/BE9E3F12-13AD-4AFF-950B-9F88C072C5CA.jpg"
+];
+
+const avatarWrapper = document.getElementById("avatar-wrapper");
+
+profileImages.forEach((src, index) => {
+    const img = document.createElement("img");
+
+    img.src = src;
+    img.alt = "Mickey Lafa Profile " + (index + 1);
+    img.className = "avatar";
+
+    if (index === 0) img.classList.add("active");
+
+    avatarWrapper.appendChild(img);
+});
+
+function changeProfileImage() {
+    const images = document.querySelectorAll(".avatar");
+
+    if (images.length <= 1) return;
+
+    images[currentImgIndex].classList.remove("active");
+
+    currentImgIndex = (currentImgIndex + 1) % images.length;
+
+    images[currentImgIndex].classList.add("active");
+}
+
+function nextProfileImage() {
+    clearInterval(profileInterval);
+    changeProfileImage();
+    profileInterval = setInterval(changeProfileImage, 3000);
+}
+
+profileInterval = setInterval(changeProfileImage, 3000);
+
+/* =====================================
+   LANDING AND MODAL
+===================================== */
+
+function startExperience() {
+    landing.style.opacity = "0";
+
+    setTimeout(() => {
+        landing.style.display = "none";
+    }, 800);
+}
+
+function openModal() {
+    document.getElementById("donateModal").style.display = "block";
+    updateVisitorCount();
+    fetchGuestbookMessages();
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    document.getElementById("donateModal").style.display = "none";
+    document.body.style.overflow = "";
+}
+
+window.addEventListener("click", (event) => {
+    const modal = document.getElementById("donateModal");
+
+    if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeModal();
+});
+
+/* INITIALIZE */
+
+fetchGuestbookMessages();
+
 </script>
 
 </body>
