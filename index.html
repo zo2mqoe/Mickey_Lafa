@@ -838,6 +838,16 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
 
 
 
+/* VIEW PERMISSIONS: guest is the default; owner-only UI appears after login */
+.owner-only { display: none !important; }
+body.owner-mode .owner-only { display: block !important; }
+body.owner-mode .owner-only.owner-inline { display: inline-flex !important; }
+body.owner-mode .owner-only.owner-flex { display: flex !important; }
+.owner-edit-only { display: none !important; }
+body.owner-mode .owner-edit-only { display: block !important; }
+body.owner-mode .owner-edit-only.owner-edit-flex { display: flex !important; }
+#adminModal { display: none; }
+
 /* SIMPLE OWNER EMAIL + PASSWORD LOGIN */
 .owner-login-overlay{display:none;position:fixed;inset:0;z-index:15000;align-items:center;justify-content:center;padding:18px;background:rgba(2,4,13,.86);backdrop-filter:blur(12px)}
 .owner-login-overlay.show{display:flex}
@@ -887,7 +897,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
 <main class="profile-card" id="profileCard">
 
     <img
-        src="https://i.postimg.cc/gkTStmCG/A6EBA815-3650-4D1B-B91F-616C6EE167DC.gif"
+        src="https://i.postimg.cc/PfQQWfvV/9CD762A8-A197-4C25-80F2-33BC6DE36DD0.gif"
         class="banner"
         alt="Mickey Banner"
         referrerpolicy="no-referrer"
@@ -1037,7 +1047,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
             ช่องทางโดเนท
         </button>
 
-        <button class="btn" onclick="openAdminDashboard()">
+        <button class="btn owner-only" onclick="openAdminDashboard()">
             <i class="fa-solid fa-gauge-high"></i>
             Admin Dashboard
         </button>
@@ -1083,7 +1093,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
  <div class="passport-row"><div class="passport-avatar"><i class="fa-solid fa-user-astronaut"></i></div><div class="passport-meta"><b>Guest Explorer</b><small id="visitor-passport-id">กำลังสร้างรหัสผู้เข้าชม...</small></div><span class="security-chip"><i class="fa-solid fa-shield"></i> Guest</span></div>
  <p style="font-size:9px;color:#8490aa;margin-top:10px">รหัสนี้สร้างและเก็บในเบราว์เซอร์ของผู้เข้าชม ไม่ใช่บัญชีส่วนกลาง</p>
 </section>
-<section class="ultimate-section">
+<section class="ultimate-section owner-only">
  <div class="ultimate-heading"><strong><i class="fa-solid fa-book-open" style="color:var(--blue)"></i> QUICK NOTES</strong><small>THIS DEVICE</small></div>
  <textarea id="personal-note" class="command-input" rows="3" placeholder="จดไอเดียส่วนตัวบนอุปกรณ์นี้..."></textarea>
  <div class="owner-buttons"><button class="owner-btn" type="button" onclick="savePersonalNote()">บันทึกโน้ต</button><span id="note-status" style="font-size:10px;color:#9da9c3;align-self:center"></span></div>
@@ -1091,7 +1101,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
 </section>
 
 <!-- ULTIMATE FEATURE PACK -->
-<section class="ultimate-section" id="mickey-command-center">
+<section class="ultimate-section owner-only" id="mickey-command-center">
  <div class="ultimate-heading"><strong><i class="fa-solid fa-gauge-high" style="color:var(--blue)"></i> MICKEY COMMAND CENTER</strong><small>CONTROL HUB</small></div>
  <div class="feature-grid-ultimate">
   <div class="ultimate-card"><h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3><p>เข้าถึงส่วนต่าง ๆ ของเว็บไซต์ได้ทันที</p><div class="ultimate-btn-row"><button class="ultimate-btn" onclick="scrollToSection('music-visualizer')">Music</button><button class="ultimate-btn" onclick="scrollToSection('memory-gallery')">Gallery</button><button class="ultimate-btn" onclick="scrollToSection('mickey-ai')">Ask Mickey AI</button><button class="ultimate-btn" onclick="openSecretTerminal()">Terminal</button></div></div>
@@ -1111,7 +1121,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
  <div class="muted-note" id="visualizer-caption" style="margin-top:10px">รอข้อมูลเพลงจาก Discord Lanyard — แสดงภาพเคลื่อนไหวตามสถานะเพลง ไม่ได้เล่นเสียงเพลงบนเว็บไซต์</div>
 </section>
 
-<section class="ultimate-section" id="secret-terminal">
+<section class="ultimate-section owner-only" id="secret-terminal">
  <div class="ultimate-heading"><strong><i class="fa-solid fa-terminal" style="color:var(--blue)"></i> SECRET TERMINAL</strong><small>LOCAL COMMANDS</small></div>
  <div class="terminal-output" id="terminal-output">MICKEY LAFA TERMINAL v1.0
 พิมพ์ help เพื่อดูคำสั่งที่รองรับ
@@ -1119,7 +1129,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
  <div class="terminal-form"><input id="terminal-input" class="ultimate-input" placeholder="help / about / theme / projects / top" autocomplete="off"><button class="ultimate-btn" onclick="runTerminalCommand()">Run</button></div>
 </section>
 
-<section class="ultimate-section" id="theme-studio">
+<section class="ultimate-section owner-only" id="theme-studio">
  <div class="ultimate-heading"><strong><i class="fa-solid fa-palette" style="color:var(--blue)"></i> THEME STUDIO</strong><small>CUSTOM LOOK</small></div>
  <div class="feature-grid-ultimate">
   <div class="ultimate-card"><h3>Accent Color</h3><input id="studio-accent" type="color" value="#55c7ff" class="ultimate-input" style="height:44px;padding:4px"><p>เลือกสีหลักของเอฟเฟกต์</p></div>
@@ -1133,7 +1143,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
  <p class="muted-note">เพิ่มภาพด้วย URL รูปภาพสาธารณะ รูปที่เพิ่มจะถูกเก็บในเบราว์เซอร์นี้</p>
  <input id="gallery-url" class="ultimate-input" type="url" placeholder="https://example.com/image.jpg">
  <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="addGalleryImage()">เพิ่มรูปภาพ</button></div>
- <div class="gallery-grid" id="gallery-grid"><div class="gallery-item"><img src="https://i.postimg.cc/gkTStmCG/A6EBA815-3650-4D1B-B91F-616C6EE167DC.gif" alt="Mickey banner"></div><div class="gallery-item"><img src="https://i.postimg.cc/9QkTt6gk/BE9E3F12-13AD-4AFF-950B-9F88C072C5CA.jpg" alt="Mickey avatar"></div></div>
+ <div class="gallery-grid" id="gallery-grid"><div class="gallery-item"><img src="https://i.postimg.cc/gkTStmCG/A6EBA815-3650-4D1B-B91F-616C6EE167DC.gif" alt="Mickey banner"></div><div class="gallery-item"><img src="https://i.postimg.cc/FKFYQmHt/IMG-6443.jpg" alt="Mickey avatar"></div></div>
 </section>
 
 <section class="ultimate-section" id="achievement-system">
@@ -1147,7 +1157,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
  </div>
 </section>
 
-<section class="ultimate-section" id="system-status">
+<section class="ultimate-section owner-only" id="system-status">
  <div class="ultimate-heading"><strong><i class="fa-solid fa-shield-halved" style="color:var(--blue)"></i> SYSTEM STATUS</strong><small>LOCAL DIAGNOSTICS</small></div>
  <div class="status-list" id="system-status-list">
   <div class="status-line"><span>Website UI</span><b class="status-value">Operational</b></div>
@@ -1169,7 +1179,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
  <div id="global-gb-list" class="status-list"></div>
 </section>
 
-<section class="ultimate-section" id="visitor-analytics">
+<section class="ultimate-section owner-only" id="visitor-analytics">
  <div class="ultimate-heading"><strong><i class="fa-solid fa-chart-pie" style="color:var(--blue)"></i> VISITOR ANALYTICS</strong><small>THIS BROWSER</small></div>
  <div class="feature-grid-ultimate">
   <div class="ultimate-card"><p>จำนวนครั้งที่เปิดเว็บ (อุปกรณ์นี้)</p><div class="analytics-number" id="analytics-visits">0</div></div>
@@ -1185,7 +1195,7 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
   <div class="timeline-entry"><i class="fa-solid fa-code"></i><div><b>Web Development</b><p>ทดลอง HTML, CSS และ JavaScript</p></div></div>
   <div class="timeline-entry"><i class="fa-solid fa-music"></i><div><b>Discord & Spotify Presence</b><p>เชื่อมต่อสถานะและกิจกรรมเพลงผ่าน Lanyard</p></div></div>
  </div>
- <div class="ultimate-card" style="margin-top:12px"><h3>Add a memory</h3><input id="timeline-title" class="ultimate-input" maxlength="60" placeholder="หัวข้อเหตุการณ์"><input id="timeline-detail" class="ultimate-input" maxlength="160" placeholder="รายละเอียด"><div class="ultimate-btn-row"><button class="ultimate-btn" onclick="addTimelineEntry()">เพิ่มลง Timeline</button></div></div>
+ <div class="ultimate-card owner-edit-only" style="margin-top:12px"><h3>Add a memory</h3><input id="timeline-title" class="ultimate-input" maxlength="60" placeholder="หัวข้อเหตุการณ์"><input id="timeline-detail" class="ultimate-input" maxlength="160" placeholder="รายละเอียด"><div class="ultimate-btn-row"><button class="ultimate-btn" onclick="addTimelineEntry()">เพิ่มลง Timeline</button></div></div>
 </section>
 
 <section class="ultimate-section" id="mickey-ai">
@@ -1228,8 +1238,9 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
 
 <div class="owner-overlay" id="ownerOverlay" onclick="if(event.target===this)closeOwnerConsole()">
  <div class="owner-box">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3><i class="fa-solid fa-screwdriver-wrench" style="color:var(--blue)"></i> Owner Console</h3><button class="mini-action" onclick="closeOwnerConsole()">ปิด ✕</button></div>
-  <p class="owner-note"><b style="color:#ffd27a">ข้อจำกัดสำคัญ:</b> GitHub Pages ไม่มี Backend หน้าจอนี้จึงไม่ใช่ระบบล็อกอินที่ปลอดภัย และการเปลี่ยนค่าจะมีผลเฉพาะเบราว์เซอร์ที่บันทึก ไม่ได้แก้ไฟล์บน GitHub</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3><i class="fa-solid fa-screwdriver-wrench" style="color:var(--blue)"></i> Owner Console</h3><div style="display:flex;gap:7px"><button class="mini-action" onclick="mickeyOwnerLogout()">ออกจากระบบ</button><button class="mini-action" onclick="closeOwnerConsole()">ปิด ✕</button></div></div>
+  <p class="owner-note"><b style="color:#ffd27a">โหมดเจ้าของ:</b> เมื่อเข้าสู่ระบบแล้วจะเห็นเครื่องมือจัดการและข้อมูลส่วนตัวที่ผู้เข้าชมทั่วไปไม่เห็น</p>
+   <p class="owner-note"><b style="color:#ffd27a">ข้อจำกัดสำคัญ:</b> GitHub Pages ไม่มี Backend หน้าจอนี้จึงไม่ใช่ระบบล็อกอินที่ปลอดภัย และการเปลี่ยนค่าจะมีผลเฉพาะเบราว์เซอร์ที่บันทึก ไม่ได้แก้ไฟล์บน GitHub</p>
   <div class="owner-grid">
    <div class="owner-field"><label>ชื่อที่แสดง</label><input id="owner-name" class="owner-input" maxlength="40" value="Mickey Lafa"></div>
    <div class="owner-field"><label>ข้อความต้อนรับ</label><input id="owner-welcome" class="owner-input" maxlength="80" value="Welcome to my profile"></div>
@@ -1429,6 +1440,7 @@ window.addEventListener("storage", event => {
 
 // Admin dashboard: local-browser overview only; no fake client-side password.
 function openAdminDashboard() {
+    if (!mickeyOwnerSession) { openOwnerConsole(); if (typeof showToast === "function") showToast("สำหรับเจ้าของเท่านั้น", "กรุณาเข้าสู่ระบบเจ้าของเว็บไซต์ก่อน"); return; }
     refreshAdminDashboard();
     document.getElementById("adminModal").style.display = "block";
     document.body.style.overflow = "hidden";
@@ -1898,7 +1910,7 @@ window.addEventListener("storage", (event) => {
 ===================================== */
 
 const profileImages = [
-    "https://i.postimg.cc/9QkTt6gk/BE9E3F12-13AD-4AFF-950B-9F88C072C5CA.jpg"
+    "https://i.postimg.cc/FKFYQmHt/IMG-6443.jpg"
 ];
 
 const avatarWrapper = document.getElementById("avatar-wrapper");
@@ -1995,56 +2007,55 @@ function runSiteCommand(raw){
  if(actions[c])actions[c]();else if(typeof showToast==='function')showToast('ไม่พบคำสั่ง','ลองใช้ /projects /music /discord /theme /terminal /gallery /ai /status /top');
 }
 function savePersonalNote(){
+ if(!mickeyOwnerSession){openOwnerConsole();return;}
  const el=document.getElementById('personal-note');if(!el)return;
  localStorage.setItem('mickey_personal_note_v1',el.value);
  const s=document.getElementById('note-status');if(s)s.textContent='บันทึกในอุปกรณ์นี้แล้ว';
 }
 
-// Supabase configuration. Use the Project URL and anon/publishable key from Supabase.
-const MICKEY_SUPABASE_URL = "https://rkvrgbglyeazmvektlqy.supabase.co/rest/v1/";
-const MICKEY_SUPABASE_ANON_KEY = "sb_publishable_MyRXwn4zt1e-KZbFEYuoxQ_aL358Mtm";
+// OWNER LOGIN: simple email + password check (no Supabase Auth / OAuth).
+// Change the password value before publishing. This client-side check is NOT secure.
 const MICKEY_OWNER_EMAIL = "tanutham22@gmail.com";
-let mickeySupabase = null;
-let mickeyOwnerSession = null;
+const MICKEY_OWNER_PASSWORD = "CHANGE_THIS_PASSWORD";
+let mickeyOwnerSession = sessionStorage.getItem("mickey_owner_logged_in") === "1";
+document.addEventListener('DOMContentLoaded', applyAccessMode);
+applyAccessMode();
 
-function mickeyAuthReady(){
- return window.supabase?.createClient &&
-  /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(MICKEY_SUPABASE_URL) &&
-  (MICKEY_SUPABASE_ANON_KEY.startsWith("sb_publishable_") || MICKEY_SUPABASE_ANON_KEY.startsWith("eyJ")) &&
-  !MICKEY_OWNER_EMAIL.includes("YOUR_");
+function applyAccessMode(){
+ const isOwner = !!mickeyOwnerSession;
+ document.body.classList.toggle('owner-mode', isOwner);
+ document.documentElement.setAttribute('data-view', isOwner ? 'owner' : 'guest');
+ // Keep the admin modal closed whenever the owner session is absent.
+ if(!isOwner) closeAdminDashboard();
 }
 function openOwnerConsole(){
- if(mickeyOwnerSession){document.getElementById('ownerOverlay')?.classList.add('show');return;}
+ if(mickeyOwnerSession){applyAccessMode();document.getElementById('ownerOverlay')?.classList.add('show');return;}
  document.getElementById('ownerLoginOverlay')?.classList.add('show');
  const msg=document.getElementById('owner-login-message');
- if(!mickeyAuthReady() && msg) msg.textContent='ยังไม่ได้ตั้งค่า Supabase URL, Publishable Key และอีเมลเจ้าของเว็บ';
+ if(msg)msg.textContent='';
 }
 function closeOwnerLogin(){document.getElementById('ownerLoginOverlay')?.classList.remove('show');}
-async function mickeyOwnerLogin(){
+function mickeyOwnerLogin(){
  const email=document.getElementById('owner-login-email').value.trim().toLowerCase();
  const password=document.getElementById('owner-login-password').value;
  const msg=document.getElementById('owner-login-message');
  const btn=document.getElementById('owner-login-submit');
- if(!mickeyAuthReady()){msg.textContent='กรุณาตั้งค่า Supabase ในโค้ดก่อน';return;}
- if(email!==MICKEY_OWNER_EMAIL.toLowerCase()){msg.textContent='อีเมลนี้ไม่มีสิทธิ์ Owner';return;}
- btn.disabled=true;btn.textContent='กำลังตรวจสอบ...';msg.textContent='';
- try{
-  if(!mickeySupabase)mickeySupabase=window.supabase.createClient(MICKEY_SUPABASE_URL,MICKEY_SUPABASE_ANON_KEY);
-  const {data,error}=await mickeySupabase.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  if((data.user?.email||'').toLowerCase()!==MICKEY_OWNER_EMAIL.toLowerCase()){
-   await mickeySupabase.auth.signOut();throw new Error('บัญชีนี้ไม่มีสิทธิ์ Owner');
-  }
-  mickeyOwnerSession=data.session;
-  closeOwnerLogin();
-  document.getElementById('ownerOverlay')?.classList.add('show');
-  if(typeof showToast==='function')showToast('Owner Login','เข้าสู่ระบบสำเร็จ');
- }catch(e){msg.textContent=e.message||'เข้าสู่ระบบไม่สำเร็จ';}
- finally{btn.disabled=false;btn.textContent='เข้าสู่ระบบ';}
+ if(email!==MICKEY_OWNER_EMAIL.toLowerCase() || password!==MICKEY_OWNER_PASSWORD){
+  msg.textContent='อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+  return;
+ }
+ mickeyOwnerSession=true;
+ sessionStorage.setItem('mickey_owner_logged_in','1');
+ applyAccessMode();
+ document.getElementById('owner-login-password').value='';
+ closeOwnerLogin();
+ document.getElementById('ownerOverlay')?.classList.add('show');
+ if(typeof showToast==='function')showToast('Owner Login','เข้าสู่ระบบสำเร็จ');
 }
-async function mickeyOwnerLogout(){
- try{if(mickeySupabase)await mickeySupabase.auth.signOut();}catch(e){}
- mickeyOwnerSession=null;
+function mickeyOwnerLogout(){
+ mickeyOwnerSession=false;
+ sessionStorage.removeItem('mickey_owner_logged_in');
+ applyAccessMode();
  document.getElementById('ownerOverlay')?.classList.remove('show');
  if(typeof showToast==='function')showToast('Owner Logout','ออกจากระบบแล้ว');
 }
@@ -2105,7 +2116,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e
  // Memory Gallery
  const galleryKey='mickey_gallery_v1';let gallery=safeRead(galleryKey,[]);
  function renderGallery(){const root=$('gallery-grid');if(!root)return;root.innerHTML='';const defaults=['https://i.postimg.cc/gkTStmCG/A6EBA815-3650-4D1B-B91F-616C6EE167DC.gif','https://i.postimg.cc/9QkTt6gk/BE9E3F12-13AD-4AFF-950B-9F88C072C5CA.jpg'];defaults.forEach((url,i)=>{const d=document.createElement('div');d.className='gallery-item';const img=document.createElement('img');img.src=url;img.alt='Mickey gallery '+(i+1);d.appendChild(img);root.appendChild(d);});gallery.forEach((url,i)=>{const d=document.createElement('div');d.className='gallery-item';const img=document.createElement('img');img.src=url;img.alt='Custom memory '+(i+1);img.loading='lazy';const btn=document.createElement('button');btn.type='button';btn.textContent='×';btn.setAttribute('aria-label','Remove image');btn.onclick=()=>{gallery.splice(i,1);safeWrite(galleryKey,gallery);renderGallery();};d.append(img,btn);root.appendChild(d);});}
- window.addGalleryImage=function(){const el=$('gallery-url'),url=(el?.value||'').trim();if(!/^https:\/\//i.test(url)){alert('กรุณาใส่ URL รูปภาพที่ขึ้นต้นด้วย https://');return;}if(gallery.length>=18){alert('เพิ่มได้สูงสุด 18 รูป');return;}gallery.push(url);safeWrite(galleryKey,gallery);el.value='';renderGallery();};renderGallery();
+ window.addGalleryImage=function(){if(!mickeyOwnerSession){openOwnerConsole();return;}const el=$('gallery-url'),url=(el?.value||'').trim();if(!/^https:\/\//i.test(url)){alert('กรุณาใส่ URL รูปภาพที่ขึ้นต้นด้วย https://');return;}if(gallery.length>=18){alert('เพิ่มได้สูงสุด 18 รูป');return;}gallery.push(url);safeWrite(galleryKey,gallery);el.value='';renderGallery();};renderGallery();
 
  // Achievements and lightweight section analytics on this device.
  const visitsKey='mickey_local_visits_v1',sectionsKey='mickey_local_sections_v1',achKey='mickey_achievements_v1';
@@ -2169,7 +2180,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e
  // Life Timeline custom entries are local to this browser.
  const timelineKey='mickey_timeline_v1';let timeline=safeRead(timelineKey,[]);
  function renderTimeline(){const root=$('life-timeline-list');if(!root)return;timeline.forEach(item=>{const row=document.createElement('div');row.className='timeline-entry';const ico=document.createElement('i');ico.className='fa-solid fa-bookmark';const body=document.createElement('div');const title=document.createElement('b');title.textContent=item.title;const desc=document.createElement('p');desc.textContent=item.detail;body.append(title,desc);row.append(ico,body);root.appendChild(row);});}
- window.addTimelineEntry=function(){const title=$('timeline-title')?.value.trim(),detail=$('timeline-detail')?.value.trim();if(!title||!detail){alert('กรุณากรอกหัวข้อและรายละเอียด');return;}timeline.unshift({title,detail});timeline=timeline.slice(0,20);safeWrite(timelineKey,timeline);const root=$('life-timeline-list');const row=document.createElement('div');row.className='timeline-entry';row.innerHTML='<i class="fa-solid fa-bookmark"></i><div><b></b><p></p></div>';row.querySelector('b').textContent=title;row.querySelector('p').textContent=detail;root.appendChild(row);$('timeline-title').value='';$('timeline-detail').value='';};renderTimeline();
+ window.addTimelineEntry=function(){if(!mickeyOwnerSession){openOwnerConsole();return;}const title=$('timeline-title')?.value.trim(),detail=$('timeline-detail')?.value.trim();if(!title||!detail){alert('กรุณากรอกหัวข้อและรายละเอียด');return;}timeline.unshift({title,detail});timeline=timeline.slice(0,20);safeWrite(timelineKey,timeline);const root=$('life-timeline-list');const row=document.createElement('div');row.className='timeline-entry';row.innerHTML='<i class="fa-solid fa-bookmark"></i><div><b></b><p></p></div>';row.querySelector('b').textContent=title;row.querySelector('p').textContent=detail;root.appendChild(row);$('timeline-title').value='';$('timeline-detail').value='';};renderTimeline();
 
  // Mickey Assistant: local FAQ responses, no remote AI or API key.
  const chatLog=$('mickey-chat-log');
