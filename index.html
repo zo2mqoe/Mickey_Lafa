@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#080b18">
-<title>Mickey Lafa | Premium Profile</title>
+<meta name="description" content="Mickey Lafa personal digital space — profile, Discord presence, Spotify, projects and interactive tools.">
+<title>Mickey Lafa OS | Ultimate Mix</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -33,10 +34,30 @@ body {
     background: var(--bg);
     color: white;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 40px 15px;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 28px 15px 48px;
     overflow-x: hidden;
+}
+
+/* Keep the page content stacked vertically and above background effects. */
+.ultimate-topbar,
+.profile-card,
+.ultimate-section {
+    flex: 0 0 auto;
+}
+.profile-card {
+    margin-left: auto;
+    margin-right: auto;
+}
+.ultimate-section {
+    position: relative;
+    z-index: 2;
+}
+#particles {
+    pointer-events: none;
 }
 
 /* BACKGROUND */
@@ -651,6 +672,88 @@ body {
     padding: 0 15px 20px;
 }
 
+
+/* PREMIUM FEATURE UPGRADE */
+:root { --accent2: #a78bfa; }
+body[data-theme="purple"] { --blue:#b38cff; --purple:#7c6cff; --pink:#ff8bd1; }
+body[data-theme="pink"] { --blue:#ff8ac8; --purple:#b18cff; --pink:#ff6f91; }
+body[data-theme="neon"] { --blue:#58ffe1; --purple:#8b7cff; --pink:#ff5edb; }
+body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
+
+.feature-panel {
+    margin: 0 25px 18px;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.12);
+}
+.feature-heading {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:13px;
+}
+.feature-heading strong { font-size:13px; color:#eef2ff; }
+.feature-heading small { font-size:9px; color:#8991a8; letter-spacing:.8px; }
+.presence-card {
+    display:flex; align-items:center; gap:11px;
+    padding:12px; border-radius:13px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.08);
+}
+.presence-icon {
+    width:38px; height:38px; display:grid; place-items:center;
+    border-radius:11px; flex-shrink:0;
+    background:linear-gradient(135deg,rgba(85,199,255,.2),rgba(167,139,250,.2));
+    color:var(--blue); font-size:17px;
+}
+.presence-copy { min-width:0; flex:1; text-align:left; }
+.presence-copy strong,.presence-copy small {
+    display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+}
+.presence-copy strong { font-size:12px; color:#f2f4ff; }
+.presence-copy small { font-size:10px; color:#9ba5bd; margin-top:3px; }
+.presence-empty { color:#9ba5bd; font-size:11px; text-align:center; padding:7px; }
+.skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.skill { min-width:0; }
+.skill-label { display:flex; justify-content:space-between; gap:8px; font-size:11px; margin-bottom:6px; color:#e6eaff; }
+.skill-label span:last-child { color:#9ba5bd; }
+.skill-track { height:6px; border-radius:20px; background:rgba(255,255,255,.1); overflow:hidden; }
+.skill-fill { height:100%; border-radius:20px; background:linear-gradient(90deg,var(--blue),var(--purple)); }
+.feature-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.feature-actions button {
+    border:1px solid rgba(255,255,255,.13); color:#eaf0ff;
+    background:rgba(255,255,255,.06); border-radius:11px;
+    padding:9px 11px; font-size:10px; cursor:pointer;
+}
+.feature-actions button:hover { border-color:var(--blue); background:rgba(85,199,255,.12); }
+.theme-select {
+    background:#151b30; color:#eef2ff; border:1px solid rgba(255,255,255,.16);
+    border-radius:10px; padding:7px 9px; font-size:10px; outline:none;
+}
+.live-row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; color:#aab2c8; }
+.live-number { color:var(--blue); font-size:20px; font-weight:700; }
+.live-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#53e89a; margin-right:6px; box-shadow:0 0 9px #53e89a; }
+#toast-container { position:fixed; z-index:12000; top:18px; right:16px; display:flex; flex-direction:column; gap:9px; pointer-events:none; }
+.toast {
+    width:min(330px,calc(100vw - 32px)); padding:12px 14px; border-radius:13px;
+    background:rgba(17,23,42,.96); border:1px solid rgba(85,199,255,.3);
+    box-shadow:0 12px 35px rgba(0,0,0,.35); color:#f2f5ff;
+    font-size:11px; animation:toastIn .25s ease; backdrop-filter:blur(12px);
+}
+.toast small { display:block; color:#aab2c8; margin-top:3px; }
+@keyframes toastIn { from {opacity:0;transform:translateY(-8px)} to {opacity:1;transform:translateY(0)} }
+.admin-modal { display:none; position:fixed; inset:0; z-index:11000; overflow:auto; padding:22px 12px; background:rgba(0,0,0,.82); backdrop-filter:blur(9px); }
+.admin-content { max-width:600px; margin:25px auto; padding:22px; border-radius:22px; background:#11172a; border:1px solid rgba(255,255,255,.14); }
+.admin-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:15px 0; }
+.admin-stat { padding:13px; border-radius:13px; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.08); }
+.admin-stat small { display:block; color:#9ba5bd; font-size:10px; }
+.admin-stat strong { display:block; color:var(--blue); font-size:21px; margin-top:4px; }
+.admin-note { font-size:10px; color:#9ba5bd; line-height:1.7; margin-top:12px; }
+@media(max-width:480px) {
+    .feature-panel { margin-left:18px; margin-right:18px; }
+    .skills-grid { grid-template-columns:1fr; }
+    .admin-content { padding:18px 14px; }
+}
+
 @media(max-width:480px) {
     body { padding: 20px 12px; }
     .profile-card { border-radius: 23px; }
@@ -661,6 +764,40 @@ body {
     .qr-img { max-width: 190px; }
     .modal-content { padding: 22px 16px; }
 }
+
+/* MICKEY LAFA ULTIMATE MIX V3 */
+.ultimate-topbar{width:min(100%,900px);position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto 14px;padding:12px 15px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(9,13,30,.72);backdrop-filter:blur(18px)}
+.brand-mark{font-weight:700;letter-spacing:.8px;background:linear-gradient(90deg,#fff,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar-actions{display:flex;gap:7px;flex-wrap:wrap}
+.mini-action,.command-open{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#eaf1ff;border-radius:11px;padding:8px 11px;font-size:11px;cursor:pointer}
+.mini-action:hover,.command-open:hover{border-color:var(--blue);transform:translateY(-1px)}
+.ultimate-section{width:min(100%,490px);margin:14px auto 0;padding:18px;border-radius:22px;border:1px solid rgba(255,255,255,.13);background:rgba(13,18,39,.78);backdrop-filter:blur(20px);box-shadow:0 15px 45px rgba(0,0,0,.22)}
+.ultimate-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.ultimate-heading strong{font-size:13px;letter-spacing:.5px}.ultimate-heading small{font-size:9px;color:#8e9ab7;letter-spacing:1px}
+.project-grid,.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.project-card,.achievement-card{padding:13px;border-radius:15px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}
+.project-card i,.achievement-card i{color:var(--blue);font-size:18px;margin-bottom:8px}
+.project-card b,.achievement-card b{display:block;font-size:12px}
+.project-card p,.achievement-card p{font-size:10px;color:#9da9c3;line-height:1.6;margin-top:4px}
+.timeline{display:grid;gap:12px}.timeline-item{display:grid;grid-template-columns:14px 1fr;gap:10px}
+.timeline-pin{width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:5px;box-shadow:0 0 12px var(--blue)}
+.timeline-item b{font-size:11px}.timeline-item p{font-size:10px;color:#9da9c3;margin-top:3px}
+.passport-row{display:flex;align-items:center;gap:12px}.passport-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));font-size:20px}
+.passport-meta{flex:1;min-width:0}.passport-meta b{display:block;font-size:12px}.passport-meta small{font-size:10px;color:#9da9c3;overflow-wrap:anywhere}
+.command-overlay,.owner-overlay{position:fixed;inset:0;z-index:10020;background:rgba(2,4,13,.82);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px}
+.command-overlay.show,.owner-overlay.show{display:flex}
+.command-box,.owner-box{width:min(100%,540px);max-height:85vh;overflow:auto;padding:20px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:#0d1328;box-shadow:0 25px 90px rgba(0,0,0,.55)}
+.command-box h3,.owner-box h3{font-size:16px;margin-bottom:7px}.command-box p,.owner-box .owner-note{font-size:10px;color:#9da9c3;line-height:1.7;margin-bottom:13px}
+.command-input,.owner-input,.owner-textarea{width:100%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:white;border-radius:12px;padding:12px;font:inherit;font-size:12px;outline:none}
+.command-input:focus,.owner-input:focus,.owner-textarea:focus{border-color:var(--blue)}.owner-textarea{min-height:90px;resize:vertical}
+.command-results{display:grid;gap:7px;margin-top:12px}.command-result{padding:10px;border-radius:10px;background:rgba(255,255,255,.05);font-size:11px;color:#dce7ff;cursor:pointer}
+.owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.owner-field{display:grid;gap:5px}.owner-field label{font-size:10px;color:#aab5ce}
+.owner-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.owner-btn{border:0;border-radius:11px;padding:10px 13px;background:linear-gradient(100deg,var(--blue),var(--purple));color:#07101f;font-weight:700;font-size:11px;cursor:pointer}
+.owner-btn.secondary{background:rgba(255,255,255,.1);color:#eaf1ff;border:1px solid rgba(255,255,255,.12)}
+.security-chip{display:inline-flex;align-items:center;gap:6px;font-size:9px;color:#9ce8c2;background:rgba(60,210,140,.1);padding:5px 8px;border-radius:99px}
+@media(max-width:560px){.ultimate-topbar{margin-bottom:10px;align-items:flex-start;flex-direction:column}.topbar-actions{width:100%}.mini-action{flex:1}.owner-grid{grid-template-columns:1fr}.ultimate-section{padding:15px}}
+
+
 </style>
 </head>
 
@@ -685,6 +822,14 @@ body {
     </p>
 </div>
 
+<div class="ultimate-topbar">
+  <div class="brand-mark"><i class="fa-solid fa-cube"></i> MICKEY LAFA OS</div>
+  <div class="topbar-actions">
+    <button class="mini-action" type="button" onclick="openCommandPalette()"><i class="fa-solid fa-terminal"></i> Commands</button>
+    <button class="mini-action" type="button" onclick="scrollToSection('projects-section')"><i class="fa-solid fa-layer-group"></i> Explore</button>
+    <button class="mini-action" type="button" onclick="openOwnerConsole()"><i class="fa-solid fa-user-gear"></i> Owner</button>
+  </div>
+</div>
 <!-- PROFILE -->
 <main class="profile-card" id="profileCard">
 
@@ -731,6 +876,13 @@ body {
                 </div>
             </div>
 
+            <div class="feature-panel" style="width:100%;margin:0;">
+                <div class="feature-heading">
+                    <strong><i class="fa-brands fa-discord" style="color:var(--blue)"></i> DISCORD ACTIVITY</strong>
+                    <small>RICH PRESENCE</small>
+                </div>
+                <div id="discord-activity" class="presence-empty">กำลังรอข้อมูลกิจกรรมจาก Discord...</div>
+            </div>
         </div>
     </div>
 
@@ -759,6 +911,56 @@ body {
         </div>
     </section>
 
+    <!-- LIVE VISITORS -->
+    <section class="feature-panel">
+        <div class="feature-heading">
+            <strong><i class="fa-solid fa-chart-line" style="color:var(--blue)"></i> LIVE VISITORS</strong>
+            <small>LIVE</small>
+        </div>
+        <div class="live-row">
+            <span><i class="live-dot"></i>กำลังดูหน้าเว็บนี้ (เบราว์เซอร์เดียวกัน)</span>
+            <strong class="live-number" id="live-visitor-count">1</strong>
+        </div>
+        <p style="font-size:9px;color:#7f8aa5;margin-top:7px;">ตัวเลขนี้นับแท็บที่เปิดในเบราว์เซอร์เดียวกัน ไม่ใช่ผู้เข้าชมทั่วโลก</p>
+    </section>
+
+    <!-- MY SKILLS -->
+    <section class="feature-panel">
+        <div class="feature-heading">
+            <strong><i class="fa-solid fa-code" style="color:var(--blue)"></i> MY SKILLS</strong>
+            <small>WHAT I DO</small>
+        </div>
+        <div class="skills-grid">
+            <div class="skill"><div class="skill-label"><span>HTML / CSS</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
+            <div class="skill"><div class="skill-label"><span>JavaScript</span><span>75%</span></div><div class="skill-track"><div class="skill-fill" style="width:75%"></div></div></div>
+            <div class="skill"><div class="skill-label"><span>Discord Bot</span><span>80%</span></div><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
+            <div class="skill"><div class="skill-label"><span>UI / Design</span><span>70%</span></div><div class="skill-track"><div class="skill-fill" style="width:70%"></div></div></div>
+        </div>
+        <p style="font-size:9px;color:#7f8aa5;margin-top:10px;">เปอร์เซ็นต์เป็นข้อมูลตัวอย่าง สามารถแก้ให้ตรงกับทักษะจริงได้</p>
+    </section>
+
+    <!-- THEME & NOTIFICATIONS -->
+    <section class="feature-panel">
+        <div class="feature-heading">
+            <strong><i class="fa-solid fa-sliders" style="color:var(--blue)"></i> PERSONALIZE</strong>
+            <small>SETTINGS</small>
+        </div>
+        <div class="live-row" style="margin-bottom:12px;">
+            <label for="theme-select">เลือกธีมเว็บไซต์</label>
+            <select id="theme-select" class="theme-select" onchange="setTheme(this.value)">
+                <option value="blue">Ocean Blue</option>
+                <option value="purple">Royal Purple</option>
+                <option value="pink">Soft Pink</option>
+                <option value="neon">Neon Mint</option>
+                <option value="ice">Ice Crystal</option>
+            </select>
+        </div>
+        <div class="feature-actions">
+            <button type="button" onclick="enableNotifications()"><i class="fa-regular fa-bell"></i> เปิดการแจ้งเตือน</button>
+            <button type="button" onclick="showToast('Mickey Lafa','ระบบแจ้งเตือนพร้อมใช้งานบนหน้านี้แล้ว')"><i class="fa-solid fa-bell"></i> ทดสอบแจ้งเตือน</button>
+        </div>
+    </section>
+
     <!-- LINKS -->
     <div class="links-container">
 
@@ -782,6 +984,11 @@ body {
             ช่องทางโดเนท & สมุดเยี่ยมข้อความ
         </button>
 
+        <button class="btn" onclick="openAdminDashboard()">
+            <i class="fa-solid fa-gauge-high"></i>
+            Admin Dashboard
+        </button>
+
     </div>
 
     <div class="footer">
@@ -790,6 +997,73 @@ body {
     </div>
 
 </main>
+
+
+<section class="ultimate-section" id="projects-section">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-rocket" style="color:var(--blue)"></i> MY PROJECTS</strong><small>WORKSPACE</small></div>
+ <div class="project-grid">
+  <article class="project-card"><i class="fa-solid fa-id-card"></i><b>Mickey Lafa Profile</b><p>Personal identity website with Discord and Spotify presence</p></article>
+  <article class="project-card"><i class="fa-brands fa-discord"></i><b>Discord Community</b><p>Community, services and digital connections</p></article>
+  <article class="project-card"><i class="fa-solid fa-code"></i><b>Web Experiments</b><p>Frontend ideas, UI experiments and interactive effects</p></article>
+  <article class="project-card"><i class="fa-solid fa-wand-magic-sparkles"></i><b>Next Creation</b><p>พื้นที่สำหรับผลงานใหม่ในอนาคต</p></article>
+ </div>
+</section>
+<section class="ultimate-section">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-clock-rotate-left" style="color:var(--blue)"></i> ACTIVITY TIMELINE</strong><small>MY JOURNEY</small></div>
+ <div class="timeline">
+  <div class="timeline-item"><span class="timeline-pin"></span><div><b>Building my digital space</b><p>เริ่มพัฒนาและปรับแต่งพื้นที่ส่วนตัว Mickey Lafa</p></div></div>
+  <div class="timeline-item"><span class="timeline-pin"></span><div><b>Exploring development</b><p>ทดลอง HTML, CSS, JavaScript และระบบ Discord</p></div></div>
+  <div class="timeline-item"><span class="timeline-pin"></span><div><b>More updates coming</b><p>บันทึกผลงานและความสำเร็จใหม่ได้ในอนาคต</p></div></div>
+ </div>
+</section>
+<section class="ultimate-section">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-award" style="color:var(--blue)"></i> DIGITAL ACHIEVEMENTS</strong><small>COLLECTION</small></div>
+ <div class="achievement-grid">
+  <div class="achievement-card"><i class="fa-solid fa-crown"></i><b>Founder</b><p>เจ้าของพื้นที่ Mickey Lafa</p></div>
+  <div class="achievement-card"><i class="fa-solid fa-code"></i><b>Creator</b><p>สร้างและปรับแต่งเว็บไซต์</p></div>
+  <div class="achievement-card"><i class="fa-solid fa-users"></i><b>Community</b><p>เชื่อมต่อผู้คนและชุมชน</p></div>
+  <div class="achievement-card"><i class="fa-solid fa-star"></i><b>Early Access</b><p>ผู้บุกเบิกพื้นที่ดิจิทัลนี้</p></div>
+ </div>
+</section>
+<section class="ultimate-section">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-fingerprint" style="color:var(--blue)"></i> VISITOR PASSPORT</strong><small>LOCAL ID</small></div>
+ <div class="passport-row"><div class="passport-avatar"><i class="fa-solid fa-user-astronaut"></i></div><div class="passport-meta"><b>Guest Explorer</b><small id="visitor-passport-id">กำลังสร้างรหัสผู้เข้าชม...</small></div><span class="security-chip"><i class="fa-solid fa-shield"></i> Guest</span></div>
+ <p style="font-size:9px;color:#8490aa;margin-top:10px">รหัสนี้สร้างและเก็บในเบราว์เซอร์ของผู้เข้าชม ไม่ใช่บัญชีส่วนกลาง</p>
+</section>
+<section class="ultimate-section">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-book-open" style="color:var(--blue)"></i> QUICK NOTES</strong><small>THIS DEVICE</small></div>
+ <textarea id="personal-note" class="command-input" rows="3" placeholder="จดไอเดียส่วนตัวบนอุปกรณ์นี้..."></textarea>
+ <div class="owner-buttons"><button class="owner-btn" type="button" onclick="savePersonalNote()">บันทึกโน้ต</button><span id="note-status" style="font-size:10px;color:#9da9c3;align-self:center"></span></div>
+ <p style="font-size:9px;color:#8490aa;margin-top:8px">โน้ตเก็บใน Local Storage ของเบราว์เซอร์นี้เท่านั้น ไม่ใช่พื้นที่ลับหรือระบบเข้ารหัส</p>
+</section>
+<div class="command-overlay" id="commandOverlay" onclick="if(event.target===this)closeCommandPalette()">
+ <div class="command-box">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3><i class="fa-solid fa-terminal" style="color:var(--blue)"></i> Mickey Command Center</h3><button class="mini-action" onclick="closeCommandPalette()">ปิด ✕</button></div>
+  <p>พิมพ์คำสั่ง เช่น /projects, /music, /discord, /theme, /guestbook, /top</p>
+  <input id="commandInput" class="command-input" autocomplete="off" placeholder="พิมพ์คำสั่งแล้วกด Enter">
+  <div class="command-results">
+   <div class="command-result" onclick="runSiteCommand('/projects')">/projects — เปิดผลงาน</div>
+   <div class="command-result" onclick="runSiteCommand('/music')">/music — ไปยัง Spotify</div>
+   <div class="command-result" onclick="runSiteCommand('/discord')">/discord — ไปยัง Discord</div>
+   <div class="command-result" onclick="runSiteCommand('/theme')">/theme — ไปยังตั้งค่าธีม</div>
+   <div class="command-result" onclick="runSiteCommand('/top')">/top — กลับด้านบน</div>
+  </div>
+ </div>
+</div>
+<div class="owner-overlay" id="ownerOverlay" onclick="if(event.target===this)closeOwnerConsole()">
+ <div class="owner-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3><i class="fa-solid fa-screwdriver-wrench" style="color:var(--blue)"></i> Owner Console</h3><button class="mini-action" onclick="closeOwnerConsole()">ปิด ✕</button></div>
+  <p class="owner-note"><b style="color:#ffd27a">ข้อจำกัดสำคัญ:</b> GitHub Pages ไม่มี Backend หน้าจอนี้จึงไม่ใช่ระบบล็อกอินที่ปลอดภัย และการเปลี่ยนค่าจะมีผลเฉพาะเบราว์เซอร์ที่บันทึก ไม่ได้แก้ไฟล์บน GitHub</p>
+  <div class="owner-grid">
+   <div class="owner-field"><label>ชื่อที่แสดง</label><input id="owner-name" class="owner-input" maxlength="40" value="Mickey Lafa"></div>
+   <div class="owner-field"><label>ข้อความต้อนรับ</label><input id="owner-welcome" class="owner-input" maxlength="80" value="Welcome to my profile"></div>
+  </div>
+  <div class="owner-field"><label>ข้อความแนะนำตัว</label><textarea id="owner-bio" class="owner-textarea" maxlength="220">DEV: IBO / 𝗥𝗘𝗖𝗬𝗖𝗟𝗘 / Spiral X Community / Moni Shop</textarea></div>
+  <div class="owner-buttons"><button class="owner-btn" onclick="saveOwnerProfile()">บันทึกในอุปกรณ์นี้</button><button class="owner-btn secondary" onclick="resetOwnerProfile()">คืนค่าเริ่มต้น</button></div>
+  <p id="owner-status" style="font-size:10px;color:#9da9c3;margin-top:10px"></p>
+  <p class="owner-note" style="margin-top:12px">เปิดด้วยปุ่ม Owner หรือคีย์ลัด Ctrl + Shift + M / ⌘ + Shift + M การซ่อนหน้าจอไม่ใช่ระบบรักษาความปลอดภัย</p>
+ </div>
+</div>
 
 <!-- DONATE MODAL -->
 <div id="donateModal" class="modal">
@@ -884,10 +1158,33 @@ body {
     </div>
 </div>
 
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminModal" class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+    <div class="admin-content">
+        <span class="close-btn" onclick="closeAdminDashboard()">&times;</span>
+        <h3 style="text-align:center;margin-bottom:6px;"><i class="fa-solid fa-gauge-high" style="color:var(--blue)"></i> Admin Dashboard</h3>
+        <p style="text-align:center;color:#9ba5bd;font-size:10px;">ภาพรวมข้อมูลที่บันทึกไว้ในเบราว์เซอร์นี้</p>
+        <div class="admin-stats">
+            <div class="admin-stat"><small>จำนวนผู้เข้าชมในเบราว์เซอร์</small><strong id="admin-total-views">0</strong></div>
+            <div class="admin-stat"><small>แท็บที่กำลังเปิด</small><strong id="admin-live-views">1</strong></div>
+            <div class="admin-stat"><small>ข้อความ Guestbook ในเครื่องนี้</small><strong id="admin-guestbook-count">0</strong></div>
+            <div class="admin-stat"><small>Discord</small><strong id="admin-discord-status" style="font-size:14px;">กำลังเชื่อมต่อ</strong></div>
+        </div>
+        <div class="feature-actions">
+            <button type="button" onclick="refreshAdminDashboard()"><i class="fa-solid fa-rotate"></i> รีเฟรชข้อมูล</button>
+            <button type="button" onclick="closeAdminDashboard()">ปิดหน้าต่าง</button>
+        </div>
+        <p class="admin-note"><i class="fa-solid fa-circle-info"></i> หมายเหตุ: แผงนี้เป็นสถิติฝั่งเบราว์เซอร์ ยังไม่ใช่ระบบแอดมินส่วนกลางหรือระบบล็อกอินที่ปลอดภัย ข้อมูล Guestbook และยอดเข้าชมเดิมใช้ LocalStorage จึงไม่ซิงก์ข้ามอุปกรณ์ หากต้องการจัดการข้อมูลผู้เข้าชมทุกคน ต้องเชื่อมต่อ Backend/ฐานข้อมูลและระบบยืนยันตัวตนฝั่งเซิร์ฟเวอร์</p>
+    </div>
+</div>
+
 <script>
 /* =====================================
    CONFIGURATION
 ===================================== */
+
 
 const DISCORD_USER_ID = "1238721926965493830";
 
@@ -902,6 +1199,164 @@ let currentSpotifyStart = 0;
 let currentSpotifyTrack = null;
 let currentImgIndex = 0;
 let profileInterval = null;
+
+/* =====================================
+   PREMIUM FEATURES
+===================================== */
+
+// Theme preferences
+function setTheme(theme) {
+    const allowed = ["blue", "purple", "pink", "neon", "ice"];
+    const selected = allowed.includes(theme) ? theme : "blue";
+    document.body.dataset.theme = selected;
+    try { localStorage.setItem("mickey_theme", selected); } catch (_) {}
+    const picker = document.getElementById("theme-select");
+    if (picker) picker.value = selected;
+}
+try {
+    setTheme(localStorage.getItem("mickey_theme") || "blue");
+} catch (_) {
+    setTheme("blue");
+}
+
+// In-page and browser notifications (only after visitor permission)
+function showToast(title, message) {
+    const root = document.getElementById("toast-container");
+    if (!root) return;
+    const item = document.createElement("div");
+    item.className = "toast";
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+    const detail = document.createElement("small");
+    detail.textContent = message;
+    item.append(heading, detail);
+    root.appendChild(item);
+    setTimeout(() => item.remove(), 4200);
+}
+async function enableNotifications() {
+    if (!("Notification" in window)) {
+        showToast("ไม่รองรับการแจ้งเตือน", "เบราว์เซอร์นี้ไม่รองรับ Web Notifications");
+        return;
+    }
+    try {
+        const permission = await Notification.requestPermission();
+        if (permission === "granted") {
+            showToast("เปิดการแจ้งเตือนแล้ว", "จะแสดงการแจ้งเตือนเมื่อมีการเปลี่ยนเพลงหรือสถานะ Discord ขณะเปิดหน้านี้");
+            new Notification("Mickey Lafa", { body: "เปิดการแจ้งเตือนเรียบร้อยแล้ว" });
+        } else {
+            showToast("ยังไม่ได้รับอนุญาต", "สามารถอนุญาตการแจ้งเตือนได้จากการตั้งค่าเว็บไซต์");
+        }
+    } catch (error) {
+        showToast("เปิดแจ้งเตือนไม่สำเร็จ", "โปรดลองใช้เว็บไซต์ผ่าน HTTPS");
+    }
+}
+function sendBrowserNotice(title, body) {
+    if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
+        try { new Notification(title, { body }); } catch (_) {}
+    }
+}
+
+// Live tabs count: same browser only, deliberately not presented as global traffic.
+const LIVE_TAB_KEY = "mickey_profile_live_tabs";
+const LIVE_TAB_ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
+function readLiveTabs() {
+    try {
+        const now = Date.now();
+        const tabs = JSON.parse(localStorage.getItem(LIVE_TAB_KEY) || "{}");
+        Object.keys(tabs).forEach(id => { if (!tabs[id] || now - tabs[id] > 15000) delete tabs[id]; });
+        tabs[LIVE_TAB_ID] = now;
+        localStorage.setItem(LIVE_TAB_KEY, JSON.stringify(tabs));
+        const count = Math.max(1, Object.keys(tabs).length);
+        const live = document.getElementById("live-visitor-count");
+        if (live) live.textContent = count;
+        return count;
+    } catch (_) {
+        const live = document.getElementById("live-visitor-count");
+        if (live) live.textContent = "—";
+        return 1;
+    }
+}
+readLiveTabs();
+const liveTabTimer = setInterval(readLiveTabs, 5000);
+window.addEventListener("pagehide", () => {
+    try {
+        const tabs = JSON.parse(localStorage.getItem(LIVE_TAB_KEY) || "{}");
+        delete tabs[LIVE_TAB_ID];
+        localStorage.setItem(LIVE_TAB_KEY, JSON.stringify(tabs));
+    } catch (_) {}
+});
+window.addEventListener("storage", event => {
+    if (event.key === LIVE_TAB_KEY) readLiveTabs();
+});
+
+// Admin dashboard: local-browser overview only; no fake client-side password.
+function openAdminDashboard() {
+    refreshAdminDashboard();
+    document.getElementById("adminModal").style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+function closeAdminDashboard() {
+    document.getElementById("adminModal").style.display = "none";
+    document.body.style.overflow = "";
+}
+function refreshAdminDashboard() {
+    let views = "—";
+    let messages = "—";
+    try {
+        views = localStorage.getItem("real_profile_views") || "0";
+        const stored = JSON.parse(localStorage.getItem("guestbook_messages") || "[]");
+        messages = Array.isArray(stored) ? String(stored.length) : "0";
+    } catch (_) {}
+    document.getElementById("admin-total-views").textContent = views;
+    document.getElementById("admin-live-views").textContent = readLiveTabs();
+    document.getElementById("admin-guestbook-count").textContent = messages;
+    document.getElementById("admin-discord-status").textContent =
+        document.getElementById("status-text")?.textContent || "ไม่ทราบสถานะ";
+}
+document.getElementById("adminModal").addEventListener("click", event => {
+    if (event.target.id === "adminModal") closeAdminDashboard();
+});
+
+// Discord Rich Presence and change notifications
+let lastNotifiedTrack = "";
+let lastNotifiedActivity = "";
+let lastDiscordStatus = "";
+function updateDiscordActivity(data) {
+    const root = document.getElementById("discord-activity");
+    if (!root) return;
+    const activities = Array.isArray(data?.activities) ? data.activities : [];
+    const activity = activities.find(item => item && item.name && item.name !== "Spotify" && item.type !== 4);
+    if (!activity) {
+        root.innerHTML = '<div class="presence-empty">ตอนนี้ไม่ได้แสดงกิจกรรมอื่นบน Discord</div>';
+        lastNotifiedActivity = "";
+        return;
+    }
+    const name = activity.name || "Discord Activity";
+    const details = activity.details || activity.state || "กำลังทำกิจกรรม";
+    const state = activity.state && activity.details ? activity.state : "แสดงผ่าน Discord Rich Presence";
+    const icon = activity.type === 0 ? "fa-gamepad" : activity.type === 2 ? "fa-headphones" : "fa-display";
+    root.innerHTML = `
+        <div class="presence-card">
+            <div class="presence-icon"><i class="fa-solid ${icon}"></i></div>
+            <div class="presence-copy">
+                <strong>${escapeHtml(name)}</strong>
+                <small>${escapeHtml(details)}${state && state !== details ? " · " + escapeHtml(state) : ""}</small>
+            </div>
+        </div>`;
+    const key = [name, details, state].join("|");
+    if (lastNotifiedActivity && key !== lastNotifiedActivity) {
+        showToast("Discord Activity เปลี่ยนแล้ว", name + " · " + details);
+        sendBrowserNotice("Discord Activity เปลี่ยนแล้ว", name + " · " + details);
+    }
+    lastNotifiedActivity = key;
+}
+function notifyDiscordChanges(data) {
+    const status = data?.discord_status || "offline";
+    if (lastDiscordStatus && status !== lastDiscordStatus) {
+        showToast("Discord Status เปลี่ยนแล้ว", "สถานะ: " + status);
+    }
+    lastDiscordStatus = status;
+}
 
 /* =====================================
    SNOW AND SHOOTING STARS
@@ -964,6 +1419,8 @@ function updateDiscordStatus(status) {
 
     badge.className = "status-badge " + current[0];
     text.textContent = current[1];
+    const adminStatus = document.getElementById("admin-discord-status");
+    if (adminStatus) adminStatus.textContent = current[1];
 }
 
 function updateSpotify(data) {
@@ -993,9 +1450,14 @@ function updateSpotify(data) {
 
     // Update timestamps only when the track changes, avoiding progress jumps.
     if (currentSpotifyTrack !== trackKey) {
+        const isTrackChange = Boolean(currentSpotifyTrack);
         currentSpotifyTrack = trackKey;
         currentSpotifyStart = spotify.timestamps?.start || 0;
         currentSpotifyEnd = spotify.timestamps?.end || 0;
+        if (isTrackChange) {
+            showToast("กำลังเล่นเพลงใหม่", (spotify.song || "Unknown Song") + " — " + (spotify.artist || "Unknown Artist"));
+            sendBrowserNotice("กำลังเล่นเพลงใหม่", (spotify.song || "Unknown Song") + " — " + (spotify.artist || "Unknown Artist"));
+        }
     }
 
     badge.style.display = "inline-flex";
@@ -1072,6 +1534,8 @@ function connectDiscord() {
             if (packet.op === 0 && packet.d) {
                 const data = packet.d;
                 updateDiscordStatus(data.discord_status || "offline");
+                notifyDiscordChanges(data);
+                updateDiscordActivity(data);
                 updateSpotify(data);
             }
         } catch (error) {
@@ -1339,6 +1803,9 @@ window.addEventListener("storage", (event) => {
         document.getElementById("visitor-count").textContent =
             event.newValue || "0";
     }
+    if (event.key === "guestbook_messages" || event.key === "real_profile_views") {
+        refreshAdminDashboard();
+    }
 });
 
 /* =====================================
@@ -1420,6 +1887,57 @@ document.addEventListener("keydown", (event) => {
 /* INITIALIZE */
 
 fetchGuestbookMessages();
+
+
+/* MICKEY LAFA ULTIMATE MIX V3 */
+function scrollToSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function openCommandPalette(){const o=document.getElementById('commandOverlay');if(o){o.classList.add('show');setTimeout(()=>document.getElementById('commandInput')?.focus(),80);}}
+function closeCommandPalette(){document.getElementById('commandOverlay')?.classList.remove('show');}
+function runSiteCommand(raw){
+ const c=String(raw||'').trim().toLowerCase();closeCommandPalette();
+ const actions={
+  '/projects':()=>scrollToSection('projects-section'),
+  '/music':()=>document.getElementById('spotify-badge')?.scrollIntoView({behavior:'smooth',block:'center'}),
+  '/discord':()=>document.getElementById('status-badge')?.scrollIntoView({behavior:'smooth',block:'center'}),
+  '/theme':()=>document.getElementById('theme-select')?.scrollIntoView({behavior:'smooth',block:'center'}),
+  '/top':()=>window.scrollTo({top:0,behavior:'smooth'}),
+  '/guestbook':()=>{if(typeof openModal==='function')openModal();},
+  '/owner':()=>openOwnerConsole()
+ };
+ if(actions[c])actions[c]();else if(typeof showToast==='function')showToast('ไม่พบคำสั่ง','ลองใช้ /projects /music /discord /theme /top');
+}
+function savePersonalNote(){
+ const el=document.getElementById('personal-note');if(!el)return;
+ localStorage.setItem('mickey_personal_note_v1',el.value);
+ const s=document.getElementById('note-status');if(s)s.textContent='บันทึกในอุปกรณ์นี้แล้ว';
+}
+function openOwnerConsole(){document.getElementById('ownerOverlay')?.classList.add('show');}
+function closeOwnerConsole(){document.getElementById('ownerOverlay')?.classList.remove('show');}
+function applyOwnerProfile(d){
+ if(!d)return;const title=document.querySelector('.info h1');const p=document.querySelectorAll('.info > p');
+ if(title&&d.name)title.textContent=d.name;if(p[0]&&d.welcome)p[0].textContent=d.welcome;if(p[1]&&d.bio)p[1].textContent=d.bio;
+}
+function saveOwnerProfile(){
+ const d={name:document.getElementById('owner-name').value.trim().slice(0,40),welcome:document.getElementById('owner-welcome').value.trim().slice(0,80),bio:document.getElementById('owner-bio').value.trim().slice(0,220)};
+ localStorage.setItem('mickey_owner_profile_v1',JSON.stringify(d));applyOwnerProfile(d);
+ document.getElementById('owner-status').textContent='บันทึกในเบราว์เซอร์นี้แล้ว (ยังไม่ได้เปลี่ยนไฟล์บน GitHub)';
+ if(typeof showToast==='function')showToast('Owner Console','บันทึกค่าบนเครื่องนี้แล้ว');
+}
+function resetOwnerProfile(){
+ localStorage.removeItem('mickey_owner_profile_v1');
+ const d={name:'Mickey Lafa',welcome:'Welcome to my profile',bio:'DEV: IBO / 𝗥𝗘𝗖𝗬𝗖𝗟𝗘 / Spiral X Community / Moni Shop'};
+ document.getElementById('owner-name').value=d.name;document.getElementById('owner-welcome').value=d.welcome;document.getElementById('owner-bio').value=d.bio;applyOwnerProfile(d);
+ document.getElementById('owner-status').textContent='คืนค่าเริ่มต้นแล้ว';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const ci=document.getElementById('commandInput');if(ci)ci.addEventListener('keydown',e=>{if(e.key==='Enter')runSiteCommand(ci.value);});
+ const note=document.getElementById('personal-note');const saved=localStorage.getItem('mickey_personal_note_v1');if(note&&saved!==null)note.value=saved;
+ let vid=localStorage.getItem('mickey_visitor_passport_v1');
+ if(!vid){const a=new Uint8Array(8);if(window.crypto?.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);vid='ML-'+Array.from(a,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();localStorage.setItem('mickey_visitor_passport_v1',vid);}
+ const id=document.getElementById('visitor-passport-id');if(id)id.textContent=vid;
+ try{const profile=JSON.parse(localStorage.getItem('mickey_owner_profile_v1')||'null');if(profile)applyOwnerProfile(profile);}catch(e){console.warn('Owner profile data invalid',e);}
+});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='m'){e.preventDefault();openOwnerConsole();}if(e.key==='Escape'){closeCommandPalette();closeOwnerConsole();}});
 
 </script>
 
