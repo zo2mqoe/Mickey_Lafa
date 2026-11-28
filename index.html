@@ -1111,7 +1111,7 @@ body.owner-mode .owner-edit-only.owner-edit-flex { display: flex !important; }
 
 <section class="ultimate-section" id="identity-card-section">
  <div class="ultimate-heading"><strong><i class="fa-solid fa-address-card" style="color:var(--blue)"></i> DIGITAL IDENTITY CARD</strong><small>MICKEY ID</small></div>
- <div class="identity-card"><div class="identity-top"><img src="https://i.postimg.cc/9QkTt6gk/BE9E3F12-13AD-4AFF-950B-9F88C072C5CA.jpg" alt="Mickey avatar"><div><b>Mickey Lafa</b><small>Digital Creator · Personal Space</small></div></div><div class="identity-meta"><span>IDENTITY: ML-2026</span><span>STATUS: <span id="identity-status">ONLINE</span></span></div></div>
+ <div class="identity-card"><div class="identity-top"><img src="https://i.postimg.cc/FKFYQmHt/IMG-6443.jpg" alt="Mickey avatar"><div><b>Mickey Lafa</b><small>Digital Creator · Personal Space</small></div></div><div class="identity-meta"><span>IDENTITY: ML-2026</span><span>STATUS: <span id="identity-status">ONLINE</span></span></div></div>
  <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="downloadIdentityCard()"><i class="fa-solid fa-download"></i> Save ID Card</button><button class="ultimate-btn" onclick="copyIdentityText()"><i class="fa-regular fa-copy"></i> Copy Profile Info</button></div>
 </section>
 
@@ -1143,7 +1143,7 @@ body.owner-mode .owner-edit-only.owner-edit-flex { display: flex !important; }
  <p class="muted-note">เพิ่มภาพด้วย URL รูปภาพสาธารณะ รูปที่เพิ่มจะถูกเก็บในเบราว์เซอร์นี้</p>
  <input id="gallery-url" class="ultimate-input" type="url" placeholder="https://example.com/image.jpg">
  <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="addGalleryImage()">เพิ่มรูปภาพ</button></div>
- <div class="gallery-grid" id="gallery-grid"><div class="gallery-item"><img src="https://i.postimg.cc/gkTStmCG/A6EBA815-3650-4D1B-B91F-616C6EE167DC.gif" alt="Mickey banner"></div><div class="gallery-item"><img src="https://i.postimg.cc/FKFYQmHt/IMG-6443.jpg" alt="Mickey avatar"></div></div>
+ <div class="gallery-grid" id="gallery-grid"><div class="gallery-item"><img src="https://i.postimg.cc/PfQQWfvV/9CD762A8-A197-4C25-80F2-33BC6DE36DD0.gif" alt="Mickey banner"></div><div class="gallery-item"><img src="https://i.postimg.cc/FKFYQmHt/IMG-6443.jpg" alt="Mickey avatar"></div></div>
 </section>
 
 <section class="ultimate-section" id="achievement-system">
@@ -1198,13 +1198,7 @@ body.owner-mode .owner-edit-only.owner-edit-flex { display: flex !important; }
  <div class="ultimate-card owner-edit-only" style="margin-top:12px"><h3>Add a memory</h3><input id="timeline-title" class="ultimate-input" maxlength="60" placeholder="หัวข้อเหตุการณ์"><input id="timeline-detail" class="ultimate-input" maxlength="160" placeholder="รายละเอียด"><div class="ultimate-btn-row"><button class="ultimate-btn" onclick="addTimelineEntry()">เพิ่มลง Timeline</button></div></div>
 </section>
 
-<section class="ultimate-section" id="mickey-ai">
- <div class="ultimate-heading"><strong><i class="fa-solid fa-robot" style="color:var(--blue)"></i> MICKEY AI ASSISTANT</strong><small>LOCAL PROFILE BOT</small></div>
- <p class="muted-note">ผู้ช่วยออฟไลน์ที่ตอบจากข้อมูลโปรไฟล์และคำถามที่เตรียมไว้ ไม่ได้เชื่อมต่อโมเดล AI ภายนอก</p>
- <div class="chat-log" id="mickey-chat-log"><div class="chat-bubble">สวัสดี! ฉันคือ Mickey Assistant ถามเกี่ยวกับโปรไฟล์ ลิงก์ หรือฟีเจอร์บนเว็บนี้ได้เลย</div></div>
- <div class="terminal-form"><input id="mickey-chat-input" class="ultimate-input" placeholder="พิมพ์ข้อความ..." maxlength="300"><button class="ultimate-btn" onclick="sendMickeyAI()">ส่ง</button></div>
- <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="askMickeyQuick('Mickey คือใคร?')">Mickey คือใคร?</button><button class="ultimate-btn" onclick="askMickeyQuick('มีช่องทางติดต่ออะไรบ้าง?')">ช่องทางติดต่อ</button><button class="ultimate-btn" onclick="askMickeyQuick('เว็บนี้มีอะไรบ้าง?')">ฟีเจอร์เว็บ</button></div>
-</section>
+
 
 <div class="command-overlay" id="commandOverlay" onclick="if(event.target===this)closeCommandPalette()">
  <div class="command-box">
@@ -2016,7 +2010,7 @@ function savePersonalNote(){
 // OWNER LOGIN: simple email + password check (no Supabase Auth / OAuth).
 // Change the password value before publishing. This client-side check is NOT secure.
 const MICKEY_OWNER_EMAIL = "tanutham22@gmail.com";
-const MICKEY_OWNER_PASSWORD = "181049";
+const MICKEY_OWNER_PASSWORD = "CHANGE_THIS_PASSWORD";
 let mickeyOwnerSession = sessionStorage.getItem("mickey_owner_logged_in") === "1";
 document.addEventListener('DOMContentLoaded', applyAccessMode);
 applyAccessMode();
