@@ -798,10 +798,83 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
 @media(max-width:560px){.ultimate-topbar{margin-bottom:10px;align-items:flex-start;flex-direction:column}.topbar-actions{width:100%}.mini-action{flex:1}.owner-grid{grid-template-columns:1fr}.ultimate-section{padding:15px}}
 
 
+
+/* ===== MICKEY LAFA ULTIMATE FEATURE PACK ===== */
+:root { --accent: var(--blue); --accent-2: var(--purple); }
+.ultimate-section { width:min(100%,900px); }
+.feature-grid-ultimate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.ultimate-card{min-width:0;padding:15px;border-radius:17px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10)}
+.ultimate-card h3{font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.ultimate-card p,.muted-note{font-size:10px;color:#9ba7c1;line-height:1.65}
+.ultimate-input,.ultimate-textarea,.ultimate-select{width:100%;margin-top:8px;padding:10px 12px;border-radius:11px;color:#fff;background:rgba(4,8,22,.72);border:1px solid rgba(255,255,255,.14);outline:none;font-size:11px}
+.ultimate-textarea{resize:vertical;min-height:76px}
+.ultimate-btn{border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 12px;color:#fff;background:linear-gradient(120deg,rgba(85,199,255,.2),rgba(167,139,250,.2));font-size:10px;cursor:pointer;transition:.2s}
+.ultimate-btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.ultimate-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.terminal-output{height:170px;overflow:auto;padding:12px;border-radius:12px;background:#050812;border:1px solid rgba(85,199,255,.18);font:11px/1.7 ui-monospace,monospace;color:#9de8ff;white-space:pre-wrap}
+.visualizer{height:92px;display:flex;align-items:center;justify-content:center;gap:5px;padding:12px;border-radius:13px;background:rgba(0,0,0,.2);overflow:hidden}
+.visualizer span{width:6px;height:15px;border-radius:8px;background:linear-gradient(to top,var(--accent),var(--accent-2));animation:musicbar .8s ease-in-out infinite alternate;animation-play-state:paused}
+.visualizer.playing span{animation-play-state:running}
+.visualizer span:nth-child(3n){animation-duration:.55s}.visualizer span:nth-child(4n){animation-duration:1.05s}.visualizer span:nth-child(2n){animation-delay:-.4s}
+@keyframes musicbar{from{height:8px;opacity:.55}to{height:70px;opacity:1}}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.gallery-item{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}.gallery-item button{position:absolute;right:5px;top:5px;width:25px;height:25px;border:0;border-radius:50%;background:#101426;color:#fff;cursor:pointer}
+.badge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.badge-tile{text-align:center;padding:12px 6px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);opacity:.48;filter:grayscale(1)}
+.badge-tile.unlocked{opacity:1;filter:none;border-color:rgba(85,199,255,.4);box-shadow:0 0 18px rgba(85,199,255,.08)}
+.badge-tile i{display:block;font-size:20px;color:var(--accent);margin-bottom:7px}.badge-tile b{font-size:10px;display:block}.badge-tile small{font-size:8px;color:#9ba7c1}
+.status-list{display:grid;gap:9px;margin-top:12px}.status-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;color:#c7d0e3}.status-value{color:#69e6a4}.status-value.warn{color:#ffd27a}
+.chat-log{height:210px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:rgba(0,0,0,.18);margin-top:10px}
+.chat-bubble{max-width:90%;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.08);font-size:10px;line-height:1.6;overflow-wrap:anywhere}.chat-bubble.user{align-self:flex-end;background:rgba(85,199,255,.16)}
+.analytics-number{font-size:25px;font-weight:700;color:var(--accent)}
+.timeline-entry{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}.timeline-entry:last-child{border:0}.timeline-entry i{color:var(--accent);margin-top:3px}.timeline-entry b{font-size:11px}.timeline-entry p{font-size:9px;color:#9ba7c1;margin-top:3px}
+.identity-card{position:relative;overflow:hidden;border-radius:18px;padding:18px;background:linear-gradient(130deg,rgba(31,54,95,.92),rgba(64,35,95,.9));border:1px solid rgba(255,255,255,.2)}
+.identity-card:after{content:'ML';position:absolute;right:12px;bottom:-40px;font-size:130px;font-weight:700;color:rgba(255,255,255,.05);pointer-events:none}
+.identity-top{display:flex;align-items:center;gap:12px}.identity-top img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.65)}.identity-top b{font-size:16px}.identity-top small{display:block;color:#c4cce0;font-size:9px}.identity-meta{display:flex;justify-content:space-between;gap:8px;margin-top:22px;font-size:9px;color:#d7def0}
+.terminal-form{display:flex;gap:8px;margin-top:9px}.terminal-form input{flex:1;min-width:0}
+@media(max-width:600px){.feature-grid-ultimate{grid-template-columns:1fr}.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ultimate-section{width:100%}}
+
+
+/* GOOGLE + APPLE MEMBER AUTH GATE */
+body.auth-locked{overflow:hidden!important;padding:0!important}
+body.auth-locked>:not(#mickey-auth-gate){display:none!important}
+#mickey-auth-gate{position:fixed;inset:0;z-index:200000;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 18% 15%,rgba(92,86,220,.26),transparent 38%),radial-gradient(circle at 82% 85%,rgba(41,174,255,.18),transparent 40%),#070a16;color:#f7f8ff;font-family:'Prompt',sans-serif}
+body.auth-locked #mickey-auth-gate{display:flex}
+.auth-card{width:min(100%,420px);padding:30px 25px;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:rgba(16,21,41,.88);backdrop-filter:blur(22px);box-shadow:0 25px 90px rgba(0,0,0,.55);text-align:center}
+.auth-logo{width:72px;height:72px;margin:0 auto 15px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#55c7ff,#a78bfa);color:#07101f;font-size:28px;box-shadow:0 0 35px rgba(85,199,255,.22)}
+.auth-card h1{font-size:24px;background:linear-gradient(90deg,#fff,#83d9ff,#c4a8ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.auth-sub{font-size:11px;line-height:1.8;color:#aab2c8;margin:7px 0 22px}
+.auth-provider{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:13px 16px;margin-top:10px;font:600 13px 'Prompt',sans-serif;cursor:pointer;transition:.2s}
+.auth-provider:hover{transform:translateY(-2px);border-color:#75cfff;box-shadow:0 8px 24px rgba(85,199,255,.12)}
+.auth-google{background:#fff;color:#202124}.auth-apple{background:#050505;color:#fff}
+.auth-provider:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.auth-message{min-height:34px;margin-top:15px;color:#aab2c8;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.auth-foot{margin-top:12px;color:#68738c;font-size:9px;line-height:1.7}
+.auth-user-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid rgba(255,255,255,.13);border-radius:30px;background:rgba(255,255,255,.06);font-size:10px;color:#dce8ff}
+.auth-user-chip img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.auth-logout{border:1px solid rgba(255,120,120,.28)!important;color:#ffb0b0!important}
+
 </style>
 </head>
 
-<body>
+<body class="auth-locked">
+
+<!-- MEMBER LOGIN: Google / Apple -->
+<div id="mickey-auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="auth-card">
+    <div class="auth-logo"><i class="fa-solid fa-cube"></i></div>
+    <h1 id="auth-title">MICKEY LAFA</h1>
+    <p class="auth-sub">เข้าสู่ระบบสมาชิกเพื่อเข้าชมเว็บไซต์<br>เลือกบัญชี Google หรือ Apple ของคุณ</p>
+    <button id="auth-google" class="auth-provider auth-google" type="button" onclick="mickeySignIn('google')"><i class="fa-brands fa-google"></i> Continue with Google</button>
+    <button id="auth-apple" class="auth-provider auth-apple" type="button" onclick="mickeySignIn('apple')"><i class="fa-brands fa-apple"></i> Continue with Apple</button>
+    <div id="auth-message" class="auth-message" aria-live="polite">กำลังตรวจสอบการตั้งค่าระบบสมาชิก...</div>
+    <p class="auth-foot">การเข้าสู่ระบบให้บริการผ่าน Supabase Auth<br>การกดเข้าสู่ระบบหมายถึงยอมรับการตรวจสอบบัญชีเพื่อเข้าใช้เว็บไซต์</p>
+  </div>
+</div>
+
+<!-- Supabase Auth SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- BACKGROUND -->
 <video autoplay loop muted playsinline class="video-bg">
@@ -827,7 +900,9 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
   <div class="topbar-actions">
     <button class="mini-action" type="button" onclick="openCommandPalette()"><i class="fa-solid fa-terminal"></i> Commands</button>
     <button class="mini-action" type="button" onclick="scrollToSection('projects-section')"><i class="fa-solid fa-layer-group"></i> Explore</button>
-    <button class="mini-action" type="button" onclick="openOwnerConsole()"><i class="fa-solid fa-user-gear"></i> Owner</button>
+    <button class="mini-action" id="owner-topbar-button" type="button" onclick="openOwnerConsole()"><i class="fa-solid fa-user-gear"></i> Owner</button>
+    <span class="auth-user-chip" id="auth-user-chip" style="display:none"></span>
+    <button class="mini-action auth-logout" id="auth-logout-button" type="button" onclick="mickeySignOut()" style="display:none"><i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ</button>
   </div>
 </div>
 <!-- PROFILE -->
@@ -1036,6 +1111,112 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
  <div class="owner-buttons"><button class="owner-btn" type="button" onclick="savePersonalNote()">บันทึกโน้ต</button><span id="note-status" style="font-size:10px;color:#9da9c3;align-self:center"></span></div>
  <p style="font-size:9px;color:#8490aa;margin-top:8px">โน้ตเก็บใน Local Storage ของเบราว์เซอร์นี้เท่านั้น ไม่ใช่พื้นที่ลับหรือระบบเข้ารหัส</p>
 </section>
+
+<!-- ULTIMATE FEATURE PACK -->
+<section class="ultimate-section" id="mickey-command-center">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-gauge-high" style="color:var(--blue)"></i> MICKEY COMMAND CENTER</strong><small>CONTROL HUB</small></div>
+ <div class="feature-grid-ultimate">
+  <div class="ultimate-card"><h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3><p>เข้าถึงส่วนต่าง ๆ ของเว็บไซต์ได้ทันที</p><div class="ultimate-btn-row"><button class="ultimate-btn" onclick="scrollToSection('music-visualizer')">Music</button><button class="ultimate-btn" onclick="scrollToSection('memory-gallery')">Gallery</button><button class="ultimate-btn" onclick="scrollToSection('mickey-ai')">Ask Mickey AI</button><button class="ultimate-btn" onclick="openSecretTerminal()">Terminal</button></div></div>
+  <div class="ultimate-card"><h3><i class="fa-solid fa-signal"></i> Live Overview</h3><div class="status-list"><div class="status-line"><span>Website</span><b class="status-value">Frontend online</b></div><div class="status-line"><span>Discord Presence</span><b id="cc-discord" class="status-value warn">Checking</b></div><div class="status-line"><span>Spotify</span><b id="cc-spotify" class="status-value warn">Checking</b></div><div class="status-line"><span>Storage</span><b id="cc-storage" class="status-value">Available</b></div></div></div>
+ </div>
+</section>
+
+<section class="ultimate-section" id="identity-card-section">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-address-card" style="color:var(--blue)"></i> DIGITAL IDENTITY CARD</strong><small>MICKEY ID</small></div>
+ <div class="identity-card"><div class="identity-top"><img src="https://i.postimg.cc/9QkTt6gk/BE9E3F12-13AD-4AFF-950B-9F88C072C5CA.jpg" alt="Mickey avatar"><div><b>Mickey Lafa</b><small>Digital Creator · Personal Space</small></div></div><div class="identity-meta"><span>IDENTITY: ML-2026</span><span>STATUS: <span id="identity-status">ONLINE</span></span></div></div>
+ <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="downloadIdentityCard()"><i class="fa-solid fa-download"></i> Save ID Card</button><button class="ultimate-btn" onclick="copyIdentityText()"><i class="fa-regular fa-copy"></i> Copy Profile Info</button></div>
+</section>
+
+<section class="ultimate-section" id="music-visualizer">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-wave-square" style="color:var(--blue)"></i> LIVE MUSIC VISUALIZER</strong><small>SPOTIFY PRESENCE</small></div>
+ <div class="visualizer" id="music-bars" aria-label="Animated music visualizer"></div>
+ <div class="muted-note" id="visualizer-caption" style="margin-top:10px">รอข้อมูลเพลงจาก Discord Lanyard — แสดงภาพเคลื่อนไหวตามสถานะเพลง ไม่ได้เล่นเสียงเพลงบนเว็บไซต์</div>
+</section>
+
+<section class="ultimate-section" id="secret-terminal">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-terminal" style="color:var(--blue)"></i> SECRET TERMINAL</strong><small>LOCAL COMMANDS</small></div>
+ <div class="terminal-output" id="terminal-output">MICKEY LAFA TERMINAL v1.0
+พิมพ์ help เพื่อดูคำสั่งที่รองรับ
+หมายเหตุ: เป็น terminal จำลองสำหรับควบคุมหน้าเว็บ ไม่ใช่ shell ของเซิร์ฟเวอร์</div>
+ <div class="terminal-form"><input id="terminal-input" class="ultimate-input" placeholder="help / about / theme / projects / top" autocomplete="off"><button class="ultimate-btn" onclick="runTerminalCommand()">Run</button></div>
+</section>
+
+<section class="ultimate-section" id="theme-studio">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-palette" style="color:var(--blue)"></i> THEME STUDIO</strong><small>CUSTOM LOOK</small></div>
+ <div class="feature-grid-ultimate">
+  <div class="ultimate-card"><h3>Accent Color</h3><input id="studio-accent" type="color" value="#55c7ff" class="ultimate-input" style="height:44px;padding:4px"><p>เลือกสีหลักของเอฟเฟกต์</p></div>
+  <div class="ultimate-card"><h3>Secondary Color</h3><input id="studio-secondary" type="color" value="#a78bfa" class="ultimate-input" style="height:44px;padding:4px"><p>เลือกสีรองของธีม</p></div>
+ </div>
+ <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="applyStudioTheme()">Apply Theme</button><button class="ultimate-btn" onclick="resetStudioTheme()">Reset</button></div>
+</section>
+
+<section class="ultimate-section" id="memory-gallery">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-images" style="color:var(--blue)"></i> MEMORY GALLERY</strong><small>YOUR COLLECTION</small></div>
+ <p class="muted-note">เพิ่มภาพด้วย URL รูปภาพสาธารณะ รูปที่เพิ่มจะถูกเก็บในเบราว์เซอร์นี้</p>
+ <input id="gallery-url" class="ultimate-input" type="url" placeholder="https://example.com/image.jpg">
+ <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="addGalleryImage()">เพิ่มรูปภาพ</button></div>
+ <div class="gallery-grid" id="gallery-grid"><div class="gallery-item"><img src="https://i.postimg.cc/gkTStmCG/A6EBA815-3650-4D1B-B91F-616C6EE167DC.gif" alt="Mickey banner"></div><div class="gallery-item"><img src="https://i.postimg.cc/9QkTt6gk/BE9E3F12-13AD-4AFF-950B-9F88C072C5CA.jpg" alt="Mickey avatar"></div></div>
+</section>
+
+<section class="ultimate-section" id="achievement-system">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-medal" style="color:var(--blue)"></i> ACHIEVEMENT SYSTEM</strong><small>UNLOCKED BADGES</small></div>
+ <p class="muted-note">เหรียญบางรายการปลดล็อกจากการใช้งานบนอุปกรณ์นี้เท่านั้น</p>
+ <div class="badge-grid" id="achievement-grid">
+  <div class="badge-tile unlocked" data-achievement="welcome"><i class="fa-solid fa-door-open"></i><b>Welcome</b><small>เข้าชมเว็บไซต์</small></div>
+  <div class="badge-tile" data-achievement="explorer"><i class="fa-solid fa-compass"></i><b>Explorer</b><small>เปิด 4 ส่วน</small></div>
+  <div class="badge-tile" data-achievement="music"><i class="fa-solid fa-music"></i><b>Music Fan</b><small>เข้าชม Music</small></div>
+  <div class="badge-tile" data-achievement="guestbook"><i class="fa-solid fa-pen"></i><b>Writer</b><small>ฝากข้อความ</small></div>
+ </div>
+</section>
+
+<section class="ultimate-section" id="system-status">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-shield-halved" style="color:var(--blue)"></i> SYSTEM STATUS</strong><small>LOCAL DIAGNOSTICS</small></div>
+ <div class="status-list" id="system-status-list">
+  <div class="status-line"><span>Website UI</span><b class="status-value">Operational</b></div>
+  <div class="status-line"><span>Local Storage</span><b id="status-local-storage" class="status-value">Checking</b></div>
+  <div class="status-line"><span>Discord Lanyard</span><b id="status-lanyard" class="status-value warn">Checking</b></div>
+  <div class="status-line"><span>Backend services</span><b class="status-value warn">Not configured</b></div>
+  <div class="status-line"><span>Global data sync</span><b class="status-value warn">Not available</b></div>
+ </div>
+ <p class="muted-note" style="margin-top:10px">สถานะนี้ตรวจสอบเฉพาะความพร้อมของหน้าเว็บและบริการที่เรียกจากเบราว์เซอร์ ไม่ใช่การตรวจสอบเซิร์ฟเวอร์แบบเต็มรูปแบบ</p>
+</section>
+
+<section class="ultimate-section" id="global-guestbook">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-book-open" style="color:var(--blue)"></i> GLOBAL GUESTBOOK</strong><small>VISITOR WALL</small></div>
+ <p class="muted-note">โหมด GitHub Pages: ข้อความถูกเก็บในเครื่องนี้เท่านั้น จึงยังไม่ใช่สมุดเยี่ยมส่วนกลางข้ามผู้เข้าชม</p>
+ <input id="global-gb-name" class="ultimate-input" maxlength="40" placeholder="ชื่อที่ต้องการแสดง">
+ <textarea id="global-gb-message" class="ultimate-textarea" maxlength="300" placeholder="ฝากข้อความถึง Mickey..."></textarea>
+ <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="submitLocalGuestbook()">ส่งข้อความ</button></div>
+ <div id="global-gb-list" class="status-list"></div>
+</section>
+
+<section class="ultimate-section" id="visitor-analytics">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-chart-pie" style="color:var(--blue)"></i> VISITOR ANALYTICS</strong><small>THIS BROWSER</small></div>
+ <div class="feature-grid-ultimate">
+  <div class="ultimate-card"><p>จำนวนครั้งที่เปิดเว็บ (อุปกรณ์นี้)</p><div class="analytics-number" id="analytics-visits">0</div></div>
+  <div class="ultimate-card"><p>จำนวนส่วนที่เปิดดู (อุปกรณ์นี้)</p><div class="analytics-number" id="analytics-sections">0</div></div>
+ </div>
+ <p class="muted-note" style="margin-top:10px">สถิตินี้ไม่ใช่ยอดผู้เข้าชมรวมของ GitHub Pages และผู้เข้าชมคนอื่นจะไม่เห็นข้อมูลชุดเดียวกัน</p>
+</section>
+
+<section class="ultimate-section" id="life-timeline">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-timeline" style="color:var(--blue)"></i> LIFE TIMELINE</strong><small>MY JOURNEY</small></div>
+ <div id="life-timeline-list">
+  <div class="timeline-entry"><i class="fa-solid fa-rocket"></i><div><b>Mickey Lafa Digital Space</b><p>สร้างพื้นที่โปรไฟล์และรวบรวมลิงก์ส่วนตัว</p></div></div>
+  <div class="timeline-entry"><i class="fa-solid fa-code"></i><div><b>Web Development</b><p>ทดลอง HTML, CSS และ JavaScript</p></div></div>
+  <div class="timeline-entry"><i class="fa-solid fa-music"></i><div><b>Discord & Spotify Presence</b><p>เชื่อมต่อสถานะและกิจกรรมเพลงผ่าน Lanyard</p></div></div>
+ </div>
+ <div class="ultimate-card" style="margin-top:12px"><h3>Add a memory</h3><input id="timeline-title" class="ultimate-input" maxlength="60" placeholder="หัวข้อเหตุการณ์"><input id="timeline-detail" class="ultimate-input" maxlength="160" placeholder="รายละเอียด"><div class="ultimate-btn-row"><button class="ultimate-btn" onclick="addTimelineEntry()">เพิ่มลง Timeline</button></div></div>
+</section>
+
+<section class="ultimate-section" id="mickey-ai">
+ <div class="ultimate-heading"><strong><i class="fa-solid fa-robot" style="color:var(--blue)"></i> MICKEY AI ASSISTANT</strong><small>LOCAL PROFILE BOT</small></div>
+ <p class="muted-note">ผู้ช่วยออฟไลน์ที่ตอบจากข้อมูลโปรไฟล์และคำถามที่เตรียมไว้ ไม่ได้เชื่อมต่อโมเดล AI ภายนอก</p>
+ <div class="chat-log" id="mickey-chat-log"><div class="chat-bubble">สวัสดี! ฉันคือ Mickey Assistant ถามเกี่ยวกับโปรไฟล์ ลิงก์ หรือฟีเจอร์บนเว็บนี้ได้เลย</div></div>
+ <div class="terminal-form"><input id="mickey-chat-input" class="ultimate-input" placeholder="พิมพ์ข้อความ..." maxlength="300"><button class="ultimate-btn" onclick="sendMickeyAI()">ส่ง</button></div>
+ <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="askMickeyQuick('Mickey คือใคร?')">Mickey คือใคร?</button><button class="ultimate-btn" onclick="askMickeyQuick('มีช่องทางติดต่ออะไรบ้าง?')">ช่องทางติดต่อ</button><button class="ultimate-btn" onclick="askMickeyQuick('เว็บนี้มีอะไรบ้าง?')">ฟีเจอร์เว็บ</button></div>
+</section>
+
 <div class="command-overlay" id="commandOverlay" onclick="if(event.target===this)closeCommandPalette()">
  <div class="command-box">
   <div style="display:flex;justify-content:space-between;align-items:center"><h3><i class="fa-solid fa-terminal" style="color:var(--blue)"></i> Mickey Command Center</h3><button class="mini-action" onclick="closeCommandPalette()">ปิด ✕</button></div>
@@ -1185,6 +1366,102 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
    CONFIGURATION
 ===================================== */
 
+// ใส่ค่า Project URL และ anon/public key จาก Supabase Dashboard > Project Settings > API
+// ห้ามใส่ service_role key หรือ secret key ในไฟล์ HTML เด็ดขาด
+const MICKEY_SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+const MICKEY_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+// ใส่อีเมลเจ้าของเว็บที่ยืนยันแล้วใน Supabase เพื่อแสดงเมนู Owner
+// นี่เป็นเพียงการควบคุมการแสดงเมนูฝั่งหน้าเว็บ ไม่ใช่การป้องกันข้อมูล/คำสั่งฝั่งเซิร์ฟเวอร์
+const MICKEY_OWNER_EMAILS = ["YOUR_OWNER_EMAIL@example.com"];
+
+let mickeySupabaseClient = null;
+let mickeyCurrentUser = null;
+let mickeyIsOwner = false;
+
+function mickeyAuthMessage(message, isError=false){
+  const el=document.getElementById('auth-message');
+  if(el){el.textContent=message;el.style.color=isError?'#ff9b9b':'#aab2c8';}
+}
+function mickeyAuthConfigured(){
+  return window.supabase?.createClient &&
+    /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(MICKEY_SUPABASE_URL) &&
+    MICKEY_SUPABASE_ANON_KEY.length>20 &&
+    !MICKEY_SUPABASE_ANON_KEY.includes('YOUR_');
+}
+function mickeySetAuthButtonsDisabled(disabled){
+  ['auth-google','auth-apple'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=disabled;});
+}
+function mickeyRenderSignedIn(user){
+  mickeyCurrentUser=user||null;
+  const email=(user?.email||'').toLowerCase();
+  mickeyIsOwner=!!email && MICKEY_OWNER_EMAILS.map(x=>x.toLowerCase()).includes(email) && !email.includes('your_owner_email');
+  const chip=document.getElementById('auth-user-chip');
+  const logout=document.getElementById('auth-logout-button');
+  const ownerButton=document.getElementById('owner-topbar-button');
+  if(chip){
+    chip.style.display=user?'inline-flex':'none';
+    if(user){
+      const label=user.user_metadata?.full_name||user.user_metadata?.name||email||'Member';
+      const avatar=user.user_metadata?.avatar_url||user.user_metadata?.picture||'';
+      chip.replaceChildren();
+      if(avatar){const img=document.createElement('img');img.src=avatar;img.alt='';chip.appendChild(img);}
+      const span=document.createElement('span');span.textContent=label+(mickeyIsOwner?' · OWNER':' · MEMBER');chip.appendChild(span);
+    }
+  }
+  if(logout)logout.style.display=user?'inline-flex':'none';
+  if(ownerButton)ownerButton.style.display=mickeyIsOwner?'inline-flex':'none';
+  document.body.classList.toggle('auth-locked',!user);
+  if(user){
+    const gate=document.getElementById('mickey-auth-gate');if(gate)gate.style.display='none';
+  }
+}
+async function mickeySignIn(provider){
+  if(!mickeySupabaseClient){mickeyAuthMessage('ยังไม่ได้ตั้งค่า Supabase URL และ Anon Key ในไฟล์ HTML',true);return;}
+  mickeySetAuthButtonsDisabled(true);
+  mickeyAuthMessage('กำลังเชื่อมต่อ '+(provider==='google'?'Google':'Apple')+'...');
+  try{
+    const {error}=await mickeySupabaseClient.auth.signInWithOAuth({
+      provider,
+      options:{redirectTo:window.location.origin+window.location.pathname,scopes:provider==='apple'?'name email':undefined}
+    });
+    if(error)throw error;
+  }catch(error){
+    mickeyAuthMessage('เข้าสู่ระบบไม่สำเร็จ: '+(error?.message||'กรุณาลองใหม่'),true);
+    mickeySetAuthButtonsDisabled(false);
+  }
+}
+async function mickeySignOut(){
+  if(!mickeySupabaseClient)return;
+  const {error}=await mickeySupabaseClient.auth.signOut();
+  if(error){if(typeof showToast==='function')showToast('Sign out failed',error.message);return;}
+  mickeyRenderSignedIn(null);
+  mickeyAuthMessage('ออกจากระบบแล้ว กรุณาเข้าสู่ระบบอีกครั้ง');
+  mickeySetAuthButtonsDisabled(false);
+}
+async function mickeyInitAuth(){
+  if(!mickeyAuthConfigured()){
+    mickeyAuthMessage('ต้องตั้งค่า Supabase Project URL และ anon/public key ก่อน แล้วเปิด Google และ Apple Provider ใน Supabase Dashboard',true);
+    mickeySetAuthButtonsDisabled(true);
+    return;
+  }
+  try{
+    mickeySupabaseClient=window.supabase.createClient(MICKEY_SUPABASE_URL,MICKEY_SUPABASE_ANON_KEY,{
+      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+    });
+    const {data,error}=await mickeySupabaseClient.auth.getSession();
+    if(error)throw error;
+    mickeyRenderSignedIn(data.session?.user||null);
+    if(!data.session?.user)mickeyAuthMessage('เลือก Google หรือ Apple เพื่อเข้าสู่ระบบ');
+    mickeySupabaseClient.auth.onAuthStateChange((_event,session)=>{
+      mickeyRenderSignedIn(session?.user||null);
+      if(session?.user)mickeySetAuthButtonsDisabled(false);
+      else if(document.body.classList.contains('auth-locked'))mickeyAuthMessage('เลือก Google หรือ Apple เพื่อเข้าสู่ระบบ');
+    });
+  }catch(error){
+    mickeyAuthMessage('เริ่มระบบสมาชิกไม่สำเร็จ: '+(error?.message||'ตรวจสอบการตั้งค่า'),true);
+    mickeySetAuthButtonsDisabled(false);
+  }
+}
 
 const DISCORD_USER_ID = "1238721926965493830";
 
@@ -1606,63 +1883,10 @@ updateVisitorCount();
 ===================================== */
 
 async function uploadAndVerifySlip() {
-    const fileInput = document.getElementById("slip-file");
     const statusDiv = document.getElementById("upload-status");
-
-    const file = fileInput.files[0];
-
-    if (!file) {
-        statusDiv.style.color = "#ff6868";
-        statusDiv.textContent = "กรุณาเลือกรูปสลิปก่อนครับ";
-        return;
-    }
-
-    if (!file.type.startsWith("image/")) {
-        statusDiv.style.color = "#ff6868";
-        statusDiv.textContent = "กรุณาเลือกไฟล์รูปภาพเท่านั้น";
-        return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-        statusDiv.style.color = "#ff6868";
-        statusDiv.textContent = "ไฟล์มีขนาดใหญ่เกิน 5 MB";
-        return;
-    }
-
-    const formData = new FormData();
-    formData.append("slip", file);
-
-    statusDiv.style.color = "#55c7ff";
-    statusDiv.textContent = "กำลังตรวจสอบสลิป...";
-
-    try {
-        const response = await fetch("/api/verify-slip", {
-            method: "POST",
-            body: formData
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "ไม่สามารถตรวจสอบสลิปได้");
-        }
-
-        if (data.success) {
-            statusDiv.style.color = "#53e89a";
-            statusDiv.textContent =
-                `สำเร็จ! โอนจาก: ${data.senderName} จำนวน ${data.amount} บาท`;
-
-            fileInput.value = "";
-        } else {
-            statusDiv.style.color = "#ff6868";
-            statusDiv.textContent =
-                "ตรวจสอบไม่ผ่าน: " + (data.message || "กรุณาตรวจสอบข้อมูล");
-        }
-
-    } catch (error) {
-        statusDiv.style.color = "#ff6868";
-        statusDiv.textContent =
-            "ไม่สามารถเชื่อมต่อระบบตรวจสอบสลิปได้: " + error.message;
+    if (statusDiv) {
+        statusDiv.style.color = "#ffd27a";
+        statusDiv.textContent = "เว็บไซต์ GitHub Pages แบบไม่มี Backend ไม่สามารถตรวจสอบสลิปอัตโนมัติได้ กรุณาติดต่อเจ้าของเว็บเพื่อตรวจสอบด้วยตนเอง";
     }
 }
 
@@ -1902,16 +2126,22 @@ function runSiteCommand(raw){
   '/theme':()=>document.getElementById('theme-select')?.scrollIntoView({behavior:'smooth',block:'center'}),
   '/top':()=>window.scrollTo({top:0,behavior:'smooth'}),
   '/guestbook':()=>{if(typeof openModal==='function')openModal();},
-  '/owner':()=>openOwnerConsole()
+  '/owner':()=>openOwnerConsole(),
+  '/terminal':()=>openSecretTerminal(),
+  '/gallery':()=>scrollToSection('memory-gallery'),
+  '/ai':()=>scrollToSection('mickey-ai'),
+  '/analytics':()=>scrollToSection('visitor-analytics'),
+  '/identity':()=>scrollToSection('identity-card-section'),
+  '/status':()=>scrollToSection('system-status')
  };
- if(actions[c])actions[c]();else if(typeof showToast==='function')showToast('ไม่พบคำสั่ง','ลองใช้ /projects /music /discord /theme /top');
+ if(actions[c])actions[c]();else if(typeof showToast==='function')showToast('ไม่พบคำสั่ง','ลองใช้ /projects /music /discord /theme /terminal /gallery /ai /status /top');
 }
 function savePersonalNote(){
  const el=document.getElementById('personal-note');if(!el)return;
  localStorage.setItem('mickey_personal_note_v1',el.value);
  const s=document.getElementById('note-status');if(s)s.textContent='บันทึกในอุปกรณ์นี้แล้ว';
 }
-function openOwnerConsole(){document.getElementById('ownerOverlay')?.classList.add('show');}
+function openOwnerConsole(){if(!mickeyIsOwner){if(typeof showToast==='function')showToast('Owner Only','เมนูนี้สำหรับบัญชีเจ้าของเว็บไซต์เท่านั้น');return;}document.getElementById('ownerOverlay')?.classList.add('show');}
 function closeOwnerConsole(){document.getElementById('ownerOverlay')?.classList.remove('show');}
 function applyOwnerProfile(d){
  if(!d)return;const title=document.querySelector('.info h1');const p=document.querySelectorAll('.info > p');
@@ -1938,6 +2168,75 @@ document.addEventListener('DOMContentLoaded',()=>{
  try{const profile=JSON.parse(localStorage.getItem('mickey_owner_profile_v1')||'null');if(profile)applyOwnerProfile(profile);}catch(e){console.warn('Owner profile data invalid',e);}
 });
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='m'){e.preventDefault();openOwnerConsole();}if(e.key==='Escape'){closeCommandPalette();closeOwnerConsole();}});
+
+
+/* ===== MICKEY LAFA ULTIMATE FEATURE PACK JS ===== */
+mickeyInitAuth();
+(function(){
+ const $=id=>document.getElementById(id);
+ const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback;}catch(e){return fallback;}};
+ const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}};
+ const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+ // Live music visualizer follows Lanyard's currently-playing metadata only.
+ const bars=$('music-bars'); if(bars){for(let i=0;i< thirty();i++){const b=document.createElement('span');b.style.animationDelay=(-Math.random()*1.2)+'s';bars.appendChild(b);}}
+ function thirty(){return 32;}
+ function updateMusicVisual(){const playing=!!($('spotify-badge')&&getComputedStyle($('spotify-badge')).display!=='none');bars?.classList.toggle('playing',playing);const cap=$('visualizer-caption');if(cap)cap.textContent=playing?'กำลังแสดงเอฟเฟกต์ตามสถานะ Spotify ที่ได้รับจาก Discord Lanyard':'ยังไม่มีสถานะกำลังฟังเพลงจาก Discord';$('cc-spotify')?.classList.toggle('warn',!playing);if($('cc-spotify'))$('cc-spotify').textContent=playing?'Playing':'Not playing';}
+ setInterval(updateMusicVisual,1800);setTimeout(updateMusicVisual,1500);
+
+ // Theme Studio
+ const themeKey='mickey_theme_studio_v1';
+ function loadStudioTheme(){const t=safeRead(themeKey,null);if(t){document.documentElement.style.setProperty('--accent',t.a);document.documentElement.style.setProperty('--accent-2',t.b);if($('studio-accent'))$('studio-accent').value=t.a;if($('studio-secondary'))$('studio-secondary').value=t.b;}}
+ window.applyStudioTheme=function(){const a=$('studio-accent')?.value||'#55c7ff',b=$('studio-secondary')?.value||'#a78bfa';document.documentElement.style.setProperty('--accent',a);document.documentElement.style.setProperty('--accent-2',b);safeWrite(themeKey,{a,b});if(typeof showToast==='function')showToast('Theme Studio','บันทึกธีมบนอุปกรณ์นี้แล้ว');};
+ window.resetStudioTheme=function(){localStorage.removeItem(themeKey);document.documentElement.style.setProperty('--accent','#55c7ff');document.documentElement.style.setProperty('--accent-2','#a78bfa');if($('studio-accent'))$('studio-accent').value='#55c7ff';if($('studio-secondary'))$('studio-secondary').value='#a78bfa';};loadStudioTheme();
+
+ // Secret Terminal is a safe in-page command simulator, not an operating-system shell.
+ window.openSecretTerminal=function(){if(typeof scrollToSection==='function')scrollToSection('secret-terminal');$('terminal-input')?.focus();};
+ window.runTerminalCommand=function(){const input=$('terminal-input'),out=$('terminal-output');if(!input||!out)return;const cmd=input.value.trim().toLowerCase();if(!cmd)return;let result='Unknown command. Type help.';const commands={help:'Commands: help, about, theme, projects, music, gallery, status, top, clear',about:'Mickey Lafa — personal profile website hosted as a static GitHub Pages site.',theme:'Opening Theme Studio...',projects:'Opening projects...',music:'Opening Live Music Visualizer...',gallery:'Opening Memory Gallery...',status:'Opening System Status...',top:'Returning to top...',clear:''};if(Object.prototype.hasOwnProperty.call(commands,cmd))result=commands[cmd];out.textContent+='\n> '+cmd+(result?'\n'+result:'');out.scrollTop=out.scrollHeight;input.value='';if(cmd==='clear')out.textContent='MICKEY LAFA TERMINAL v1.0\nTerminal cleared.';if(cmd==='theme')scrollToSection('theme-studio');if(cmd==='projects')scrollToSection('projects-section');if(cmd==='music')scrollToSection('music-visualizer');if(cmd==='gallery')scrollToSection('memory-gallery');if(cmd==='status')scrollToSection('system-status');if(cmd==='top')window.scrollTo({top:0,behavior:'smooth'});};
+ $('terminal-input')?.addEventListener('keydown',e=>{if(e.key==='Enter')runTerminalCommand();});
+
+ // Memory Gallery
+ const galleryKey='mickey_gallery_v1';let gallery=safeRead(galleryKey,[]);
+ function renderGallery(){const root=$('gallery-grid');if(!root)return;root.innerHTML='';const defaults=['https://i.postimg.cc/gkTStmCG/A6EBA815-3650-4D1B-B91F-616C6EE167DC.gif','https://i.postimg.cc/9QkTt6gk/BE9E3F12-13AD-4AFF-950B-9F88C072C5CA.jpg'];defaults.forEach((url,i)=>{const d=document.createElement('div');d.className='gallery-item';const img=document.createElement('img');img.src=url;img.alt='Mickey gallery '+(i+1);d.appendChild(img);root.appendChild(d);});gallery.forEach((url,i)=>{const d=document.createElement('div');d.className='gallery-item';const img=document.createElement('img');img.src=url;img.alt='Custom memory '+(i+1);img.loading='lazy';const btn=document.createElement('button');btn.type='button';btn.textContent='×';btn.setAttribute('aria-label','Remove image');btn.onclick=()=>{gallery.splice(i,1);safeWrite(galleryKey,gallery);renderGallery();};d.append(img,btn);root.appendChild(d);});}
+ window.addGalleryImage=function(){const el=$('gallery-url'),url=(el?.value||'').trim();if(!/^https:\/\//i.test(url)){alert('กรุณาใส่ URL รูปภาพที่ขึ้นต้นด้วย https://');return;}if(gallery.length>=18){alert('เพิ่มได้สูงสุด 18 รูป');return;}gallery.push(url);safeWrite(galleryKey,gallery);el.value='';renderGallery();};renderGallery();
+
+ // Achievements and lightweight section analytics on this device.
+ const visitsKey='mickey_local_visits_v1',sectionsKey='mickey_local_sections_v1',achKey='mickey_achievements_v1';
+ let visits=Number(localStorage.getItem(visitsKey)||0)+1;localStorage.setItem(visitsKey,String(visits));
+ let seen=safeRead(sectionsKey,[]),ach=safeRead(achKey,['welcome']);
+ function updateAchievements(){document.querySelectorAll('[data-achievement]').forEach(el=>el.classList.toggle('unlocked',ach.includes(el.dataset.achievement)));}
+ function unlock(name){if(!ach.includes(name)){ach.push(name);safeWrite(achKey,ach);updateAchievements();if(typeof showToast==='function')showToast('Achievement unlocked',name);}}
+ function recordSection(id){if(!seen.includes(id)){seen.push(id);safeWrite(sectionsKey,seen);}if(seen.length>=4)unlock('explorer');if(id==='music-visualizer')unlock('music');if(id==='global-guestbook')unlock('guestbook');$('analytics-visits')&&($('analytics-visits').textContent=visits);$('analytics-sections')&&($('analytics-sections').textContent=seen.length);}
+ updateAchievements();$('analytics-visits')&&($('analytics-visits').textContent=visits);$('analytics-sections')&&($('analytics-sections').textContent=seen.length);
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)recordSection(e.target.id);}),{threshold:.25});['projects-section','music-visualizer','memory-gallery','achievement-system','system-status','global-guestbook','visitor-analytics','life-timeline','mickey-ai'].forEach(id=>{const el=$(id);if(el)io.observe(el);});}
+
+ // Local-only Guestbook, clearly marked as not globally synchronized.
+ const gbKey='mickey_global_guestbook_local_v1';let gb=safeRead(gbKey,[]);
+ function renderGB(){const root=$('global-gb-list');if(!root)return;root.innerHTML='';if(!gb.length){root.textContent='ยังไม่มีข้อความ — เป็นคนแรกที่ฝากข้อความได้เลย';return;}gb.slice(0,20).forEach(item=>{const row=document.createElement('div');row.className='ultimate-card';const name=document.createElement('b');name.textContent=item.name;name.style.fontSize='11px';const msg=document.createElement('p');msg.textContent=item.message;msg.style.marginTop='5px';const date=document.createElement('small');date.textContent=new Date(item.date).toLocaleString('th-TH');date.style.cssText='display:block;color:#7f8aa5;font-size:8px;margin-top:6px';row.append(name,msg,date);root.appendChild(row);});}
+ window.submitLocalGuestbook=function(){const name=$('global-gb-name')?.value.trim(),message=$('global-gb-message')?.value.trim();if(!name||!message){alert('กรุณากรอกชื่อและข้อความ');return;}if(name.length>40||message.length>300){alert('ข้อความยาวเกินกำหนด');return;}gb.unshift({name,message,date:new Date().toISOString()});gb=gb.slice(0,50);safeWrite(gbKey,gb);$('global-gb-name').value='';$('global-gb-message').value='';renderGB();unlock('guestbook');};renderGB();
+
+ // Life Timeline custom entries are local to this browser.
+ const timelineKey='mickey_timeline_v1';let timeline=safeRead(timelineKey,[]);
+ function renderTimeline(){const root=$('life-timeline-list');if(!root)return;timeline.forEach(item=>{const row=document.createElement('div');row.className='timeline-entry';const ico=document.createElement('i');ico.className='fa-solid fa-bookmark';const body=document.createElement('div');const title=document.createElement('b');title.textContent=item.title;const desc=document.createElement('p');desc.textContent=item.detail;body.append(title,desc);row.append(ico,body);root.appendChild(row);});}
+ window.addTimelineEntry=function(){const title=$('timeline-title')?.value.trim(),detail=$('timeline-detail')?.value.trim();if(!title||!detail){alert('กรุณากรอกหัวข้อและรายละเอียด');return;}timeline.unshift({title,detail});timeline=timeline.slice(0,20);safeWrite(timelineKey,timeline);const root=$('life-timeline-list');const row=document.createElement('div');row.className='timeline-entry';row.innerHTML='<i class="fa-solid fa-bookmark"></i><div><b></b><p></p></div>';row.querySelector('b').textContent=title;row.querySelector('p').textContent=detail;root.appendChild(row);$('timeline-title').value='';$('timeline-detail').value='';};renderTimeline();
+
+ // Mickey Assistant: local FAQ responses, no remote AI or API key.
+ const chatLog=$('mickey-chat-log');
+ function addChat(text,isUser){const b=document.createElement('div');b.className='chat-bubble'+(isUser?' user':'');b.textContent=text;chatLog?.appendChild(b);if(chatLog)chatLog.scrollTop=chatLog.scrollHeight;}
+ function answerMickey(q){const t=q.toLowerCase();if(t.includes('ใคร')||t.includes('mickey'))return 'Mickey Lafa คือเจ้าของโปรไฟล์นี้ มีข้อมูลแนะนำตัว DEV: IBO / RECYCLE / Spiral X Community / Moni Shop';if(t.includes('ติดต่อ')||t.includes('ช่องทาง'))return 'ช่องทางที่มีบนเว็บ: Discord community, TikTok @mickey019191 และ Instagram @uup_zze12';if(t.includes('เพลง')||t.includes('spotify'))return 'ส่วน Live Music Visualizer อ่านสถานะเพลงที่แชร์ผ่าน Discord Lanyard และแสดงเอฟเฟกต์เท่านั้น ไม่ได้สตรีมเสียงเพลง';if(t.includes('เว็บ')||t.includes('ฟีเจอร์'))return 'เว็บมีโปรไฟล์, Discord Presence, Spotify status, Command Center, Theme Studio, Gallery, Guestbook, Timeline, Analytics และส่วนอื่น ๆ';if(t.includes('github')||t.includes('โฮสต์'))return 'เว็บไซต์นี้ออกแบบเป็น Static HTML/CSS/JavaScript เพื่อใช้งานบน GitHub Pages';if(t.includes('guestbook')||t.includes('ข้อความ'))return 'Guestbook เวอร์ชันนี้เก็บข้อมูลใน Local Storage ของเบราว์เซอร์ จึงยังไม่ซิงก์ข้ามอุปกรณ์';return 'ฉันเป็นผู้ช่วยออฟไลน์ของ Mickey Lafa ลองถามเกี่ยวกับโปรไฟล์ ช่องทางติดต่อ Spotify ฟีเจอร์เว็บไซต์ หรือ GitHub Pages ได้เลย';}
+ window.sendMickeyAI=function(){const el=$('mickey-chat-input'),q=(el?.value||'').trim();if(!q)return;addChat(q,true);addChat(answerMickey(q),false);el.value='';};window.askMickeyQuick=function(q){addChat(q,true);addChat(answerMickey(q),false);};$('mickey-chat-input')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendMickeyAI();});
+
+ // Identity card utilities
+ window.copyIdentityText=function(){const t='Mickey Lafa | Digital Creator | DEV: IBO / RECYCLE / Spiral X Community / Moni Shop | TikTok: @mickey019191 | Instagram: @uup_zze12';if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>showToast?.('Copied','คัดลอกข้อมูลโปรไฟล์แล้ว')).catch(()=>alert(t));else alert(t);};
+ window.downloadIdentityCard=function(){const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=560;const ctx=canvas.getContext('2d');const g=ctx.createLinearGradient(0,0,1000,560);g.addColorStop(0,'#18365f');g.addColorStop(1,'#492c68');ctx.fillStyle=g;ctx.fillRect(0,0,1000,560);ctx.fillStyle='rgba(255,255,255,.08)';ctx.font='bold 210px Arial';ctx.fillText('ML',760,530);ctx.fillStyle='#fff';ctx.font='bold 58px Arial';ctx.fillText('MICKEY LAFA',70,110);ctx.font='26px Arial';ctx.fillStyle='#d9e5ff';ctx.fillText('DIGITAL CREATOR  •  PERSONAL SPACE',70,160);ctx.fillText('DEV: IBO / RECYCLE / SPIRAL X COMMUNITY / MONI SHOP',70,270);ctx.fillText('TikTok: @mickey019191',70,345);ctx.fillText('Instagram: @uup_zze12',70,395);ctx.fillStyle='#a8dfff';ctx.font='bold 22px Arial';ctx.fillText('MICKEY LAFA OS  •  2026',70,500);const a=document.createElement('a');a.download='Mickey-Lafa-Identity-Card.png';a.href=canvas.toDataURL('image/png');a.click();};
+
+ // System diagnostics
+ function checkStatus(){let storage='Available';try{localStorage.setItem('__ml_test','1');localStorage.removeItem('__ml_test');}catch(e){storage='Blocked';}$('status-local-storage')&&($('status-local-storage').textContent=storage);$('status-local-storage')?.classList.toggle('warn',storage!=='Available');const discordText=$('status-text')?.textContent||'';const connected=!/เชื่อมต่อ|offline|error/i.test(discordText);$('status-lanyard')&&($('status-lanyard').textContent=connected?'Response received':'Waiting / unavailable');$('status-lanyard')?.classList.toggle('warn',!connected);$('cc-discord')&&($('cc-discord').textContent=connected?'Connected / response':'Waiting');$('cc-discord')?.classList.toggle('warn',!connected);$('cc-storage')&&($('cc-storage').textContent=storage);}
+ setTimeout(checkStatus,2500);setInterval(checkStatus,15000);
+
+ // Count sections opened when using built-in scroll helper.
+ const oldScroll=window.scrollToSection;window.scrollToSection=function(id){if(typeof oldScroll==='function')oldScroll(id);recordSection(id);};
+})();
 
 </script>
 
