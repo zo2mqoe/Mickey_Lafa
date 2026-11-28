@@ -836,45 +836,25 @@ body[data-theme="ice"] { --blue:#9de8ff; --purple:#7da8ff; --pink:#c5d4ff; }
 @media(max-width:600px){.feature-grid-ultimate{grid-template-columns:1fr}.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ultimate-section{width:100%}}
 
 
-/* GOOGLE + APPLE MEMBER AUTH GATE */
-body.auth-locked{overflow:hidden!important;padding:0!important}
-body.auth-locked>:not(#mickey-auth-gate){display:none!important}
-#mickey-auth-gate{position:fixed;inset:0;z-index:200000;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 18% 15%,rgba(92,86,220,.26),transparent 38%),radial-gradient(circle at 82% 85%,rgba(41,174,255,.18),transparent 40%),#070a16;color:#f7f8ff;font-family:'Prompt',sans-serif}
-body.auth-locked #mickey-auth-gate{display:flex}
-.auth-card{width:min(100%,420px);padding:30px 25px;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:rgba(16,21,41,.88);backdrop-filter:blur(22px);box-shadow:0 25px 90px rgba(0,0,0,.55);text-align:center}
-.auth-logo{width:72px;height:72px;margin:0 auto 15px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#55c7ff,#a78bfa);color:#07101f;font-size:28px;box-shadow:0 0 35px rgba(85,199,255,.22)}
-.auth-card h1{font-size:24px;background:linear-gradient(90deg,#fff,#83d9ff,#c4a8ff);background-clip:text;-webkit-background-clip:text;color:transparent}
-.auth-sub{font-size:11px;line-height:1.8;color:#aab2c8;margin:7px 0 22px}
-.auth-provider{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:13px 16px;margin-top:10px;font:600 13px 'Prompt',sans-serif;cursor:pointer;transition:.2s}
-.auth-provider:hover{transform:translateY(-2px);border-color:#75cfff;box-shadow:0 8px 24px rgba(85,199,255,.12)}
-.auth-google{background:#fff;color:#202124}.auth-apple{background:#050505;color:#fff}
-.auth-provider:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.auth-message{min-height:34px;margin-top:15px;color:#aab2c8;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
-.auth-foot{margin-top:12px;color:#68738c;font-size:9px;line-height:1.7}
-.auth-user-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid rgba(255,255,255,.13);border-radius:30px;background:rgba(255,255,255,.06);font-size:10px;color:#dce8ff}
-.auth-user-chip img{width:22px;height:22px;border-radius:50%;object-fit:cover}
-.auth-logout{border:1px solid rgba(255,120,120,.28)!important;color:#ffb0b0!important}
+
+
+/* SIMPLE OWNER EMAIL + PASSWORD LOGIN */
+.owner-login-overlay{display:none;position:fixed;inset:0;z-index:15000;align-items:center;justify-content:center;padding:18px;background:rgba(2,4,13,.86);backdrop-filter:blur(12px)}
+.owner-login-overlay.show{display:flex}
+.owner-login-card{width:min(100%,390px);padding:25px;border-radius:22px;background:#10172c;border:1px solid rgba(255,255,255,.16);box-shadow:0 25px 80px rgba(0,0,0,.55);text-align:center}
+.owner-login-icon{width:54px;height:54px;margin:0 auto 12px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#07101f;font-size:21px}
+.owner-login-card h3{font-size:15px;color:#f4f6ff}.owner-login-card p{font-size:10px;color:#9da9c3;margin:7px 0 16px}
+.owner-login-card input{width:100%;margin:6px 0;padding:12px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;font:12px 'Prompt',sans-serif;outline:none}
+.owner-login-card input:focus{border-color:var(--blue)}
+.owner-login-submit,.owner-login-cancel{width:100%;margin-top:9px;padding:11px;border-radius:11px;cursor:pointer;font:600 11px 'Prompt',sans-serif}
+.owner-login-submit{border:0;background:linear-gradient(100deg,var(--blue),var(--purple));color:#07101f}
+.owner-login-cancel{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#dce5f8}
+#owner-login-message{min-height:20px;margin-top:9px;color:#ffb2b2;font-size:10px;overflow-wrap:anywhere}
 
 </style>
 </head>
 
-<body class="auth-locked">
-
-<!-- MEMBER LOGIN: Google / Apple -->
-<div id="mickey-auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-  <div class="auth-card">
-    <div class="auth-logo"><i class="fa-solid fa-cube"></i></div>
-    <h1 id="auth-title">MICKEY LAFA</h1>
-    <p class="auth-sub">เข้าสู่ระบบสมาชิกเพื่อเข้าชมเว็บไซต์<br>เลือกบัญชี Google หรือ Apple ของคุณ</p>
-    <button id="auth-google" class="auth-provider auth-google" type="button" onclick="mickeySignIn('google')"><i class="fa-brands fa-google"></i> Continue with Google</button>
-    <button id="auth-apple" class="auth-provider auth-apple" type="button" onclick="mickeySignIn('apple')"><i class="fa-brands fa-apple"></i> Continue with Apple</button>
-    <div id="auth-message" class="auth-message" aria-live="polite">กำลังตรวจสอบการตั้งค่าระบบสมาชิก...</div>
-    <p class="auth-foot">การเข้าสู่ระบบให้บริการผ่าน Supabase Auth<br>การกดเข้าสู่ระบบหมายถึงยอมรับการตรวจสอบบัญชีเพื่อเข้าใช้เว็บไซต์</p>
-  </div>
-</div>
-
-<!-- Supabase Auth SDK -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<body>
 
 <!-- BACKGROUND -->
 <video autoplay loop muted playsinline class="video-bg">
@@ -888,7 +868,7 @@ body.auth-locked #mickey-auth-gate{display:flex}
     <div class="landing-icon"><i class="fa-solid fa-user-astronaut"></i></div>
     <h2>แตะเพื่อเข้าสู่หน้าโปรไฟล์</h2>
     <p style="font-size:12px;color:#aab2c8;margin-top:10px;">
-        Miss You 🥺💓
+        โสด 🫠
     </p>
     <p style="font-size:10px;color:#68738c;margin-top:25px;">
         CLICK TO ENTER
@@ -901,8 +881,6 @@ body.auth-locked #mickey-auth-gate{display:flex}
     <button class="mini-action" type="button" onclick="openCommandPalette()"><i class="fa-solid fa-terminal"></i> Commands</button>
     <button class="mini-action" type="button" onclick="scrollToSection('projects-section')"><i class="fa-solid fa-layer-group"></i> Explore</button>
     <button class="mini-action" id="owner-topbar-button" type="button" onclick="openOwnerConsole()"><i class="fa-solid fa-user-gear"></i> Owner</button>
-    <span class="auth-user-chip" id="auth-user-chip" style="display:none"></span>
-    <button class="mini-action auth-logout" id="auth-logout-button" type="button" onclick="mickeySignOut()" style="display:none"><i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ</button>
   </div>
 </div>
 <!-- PROFILE -->
@@ -1056,7 +1034,7 @@ body.auth-locked #mickey-auth-gate{display:flex}
 
         <button class="btn" onclick="openModal()">
             <i class="fa-solid fa-ticket"></i>
-            ช่องทางโดเนท & สมุดเยี่ยมข้อความ
+            ช่องทางโดเนท
         </button>
 
         <button class="btn" onclick="openAdminDashboard()">
@@ -1186,7 +1164,8 @@ body.auth-locked #mickey-auth-gate{display:flex}
  <p class="muted-note">โหมด GitHub Pages: ข้อความถูกเก็บในเครื่องนี้เท่านั้น จึงยังไม่ใช่สมุดเยี่ยมส่วนกลางข้ามผู้เข้าชม</p>
  <input id="global-gb-name" class="ultimate-input" maxlength="40" placeholder="ชื่อที่ต้องการแสดง">
  <textarea id="global-gb-message" class="ultimate-textarea" maxlength="300" placeholder="ฝากข้อความถึง Mickey..."></textarea>
- <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="submitLocalGuestbook()">ส่งข้อความ</button></div>
+ <div class="ultimate-btn-row"><button class="ultimate-btn" onclick="submitLocalGuestbook()"><i class="fa-solid fa-paper-plane"></i> ส่งข้อความ</button></div>
+ <p id="global-gb-status" class="muted-note" aria-live="polite">กำลังเชื่อมต่อสมุดเยี่ยมออนไลน์...</p>
  <div id="global-gb-list" class="status-list"></div>
 </section>
 
@@ -1231,6 +1210,22 @@ body.auth-locked #mickey-auth-gate{display:flex}
   </div>
  </div>
 </div>
+
+<div class="owner-login-overlay" id="ownerLoginOverlay" onclick="if(event.target===this)closeOwnerLogin()">
+ <div class="owner-login-card">
+  <div class="owner-login-icon"><i class="fa-solid fa-lock"></i></div>
+  <h3>MICKEY LAFA · OWNER LOGIN</h3>
+  <p>เข้าสู่ระบบเจ้าของเว็บไซต์ด้วยอีเมลและรหัสผ่าน</p>
+  <form onsubmit="event.preventDefault();mickeyOwnerLogin();">
+   <input id="owner-login-email" type="email" autocomplete="username" placeholder="อีเมลเจ้าของเว็บ" required>
+   <input id="owner-login-password" type="password" autocomplete="current-password" placeholder="รหัสผ่าน" required>
+   <button class="owner-login-submit" id="owner-login-submit" type="submit">เข้าสู่ระบบ</button>
+  </form>
+  <div id="owner-login-message" aria-live="polite"></div>
+  <button class="owner-login-cancel" type="button" onclick="closeOwnerLogin()">ยกเลิก</button>
+ </div>
+</div>
+
 <div class="owner-overlay" id="ownerOverlay" onclick="if(event.target===this)closeOwnerConsole()">
  <div class="owner-box">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3><i class="fa-solid fa-screwdriver-wrench" style="color:var(--blue)"></i> Owner Console</h3><button class="mini-action" onclick="closeOwnerConsole()">ปิด ✕</button></div>
@@ -1298,40 +1293,6 @@ body.auth-locked #mickey-auth-gate{display:flex}
 
             <div id="upload-status" class="status-message"></div>
         </div>
-
-        <!-- GUESTBOOK -->
-        <div class="section">
-            <h4><i class="fa-solid fa-book-open"></i> ฝากข้อความถึง Mickey Lafa</h4>
-
-            <div class="guestbook-form">
-                <input
-                    type="text"
-                    id="gb-name"
-                    maxlength="40"
-                    placeholder="ชื่อของคุณ..."
-                >
-
-                <textarea
-                    id="gb-message"
-                    maxlength="500"
-                    placeholder="พิมพ์ข้อความหรือโน้ตถึงที่นี่..."
-                ></textarea>
-
-                <button class="action-btn" onclick="sendGuestbookMessage()">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    ส่งข้อความ
-                </button>
-            </div>
-
-            <div id="gb-status" class="status-message"></div>
-
-            <div id="guestbook-list" class="guestbook-list">
-                <div style="text-align:center;color:#8991a8;font-size:12px;">
-                    กำลังโหลดข้อความ...
-                </div>
-            </div>
-        </div>
-
         <p style="text-align:center;font-size:11px;color:#8991a8;margin-top:20px;">
             ขอบคุณสำหรับการสนับสนุนครับ ❤️
         </p>
@@ -1361,108 +1322,8 @@ body.auth-locked #mickey-auth-gate{display:flex}
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* =====================================
-   CONFIGURATION
-===================================== */
-
-// ใส่ค่า Project URL และ anon/public key จาก Supabase Dashboard > Project Settings > API
-// ห้ามใส่ service_role key หรือ secret key ในไฟล์ HTML เด็ดขาด
-const MICKEY_SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-const MICKEY_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
-// ใส่อีเมลเจ้าของเว็บที่ยืนยันแล้วใน Supabase เพื่อแสดงเมนู Owner
-// นี่เป็นเพียงการควบคุมการแสดงเมนูฝั่งหน้าเว็บ ไม่ใช่การป้องกันข้อมูล/คำสั่งฝั่งเซิร์ฟเวอร์
-const MICKEY_OWNER_EMAILS = ["YOUR_OWNER_EMAIL@example.com"];
-
-let mickeySupabaseClient = null;
-let mickeyCurrentUser = null;
-let mickeyIsOwner = false;
-
-function mickeyAuthMessage(message, isError=false){
-  const el=document.getElementById('auth-message');
-  if(el){el.textContent=message;el.style.color=isError?'#ff9b9b':'#aab2c8';}
-}
-function mickeyAuthConfigured(){
-  return window.supabase?.createClient &&
-    /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(MICKEY_SUPABASE_URL) &&
-    MICKEY_SUPABASE_ANON_KEY.length>20 &&
-    !MICKEY_SUPABASE_ANON_KEY.includes('YOUR_');
-}
-function mickeySetAuthButtonsDisabled(disabled){
-  ['auth-google','auth-apple'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=disabled;});
-}
-function mickeyRenderSignedIn(user){
-  mickeyCurrentUser=user||null;
-  const email=(user?.email||'').toLowerCase();
-  mickeyIsOwner=!!email && MICKEY_OWNER_EMAILS.map(x=>x.toLowerCase()).includes(email) && !email.includes('your_owner_email');
-  const chip=document.getElementById('auth-user-chip');
-  const logout=document.getElementById('auth-logout-button');
-  const ownerButton=document.getElementById('owner-topbar-button');
-  if(chip){
-    chip.style.display=user?'inline-flex':'none';
-    if(user){
-      const label=user.user_metadata?.full_name||user.user_metadata?.name||email||'Member';
-      const avatar=user.user_metadata?.avatar_url||user.user_metadata?.picture||'';
-      chip.replaceChildren();
-      if(avatar){const img=document.createElement('img');img.src=avatar;img.alt='';chip.appendChild(img);}
-      const span=document.createElement('span');span.textContent=label+(mickeyIsOwner?' · OWNER':' · MEMBER');chip.appendChild(span);
-    }
-  }
-  if(logout)logout.style.display=user?'inline-flex':'none';
-  if(ownerButton)ownerButton.style.display=mickeyIsOwner?'inline-flex':'none';
-  document.body.classList.toggle('auth-locked',!user);
-  if(user){
-    const gate=document.getElementById('mickey-auth-gate');if(gate)gate.style.display='none';
-  }
-}
-async function mickeySignIn(provider){
-  if(!mickeySupabaseClient){mickeyAuthMessage('ยังไม่ได้ตั้งค่า Supabase URL และ Anon Key ในไฟล์ HTML',true);return;}
-  mickeySetAuthButtonsDisabled(true);
-  mickeyAuthMessage('กำลังเชื่อมต่อ '+(provider==='google'?'Google':'Apple')+'...');
-  try{
-    const {error}=await mickeySupabaseClient.auth.signInWithOAuth({
-      provider,
-      options:{redirectTo:window.location.origin+window.location.pathname,scopes:provider==='apple'?'name email':undefined}
-    });
-    if(error)throw error;
-  }catch(error){
-    mickeyAuthMessage('เข้าสู่ระบบไม่สำเร็จ: '+(error?.message||'กรุณาลองใหม่'),true);
-    mickeySetAuthButtonsDisabled(false);
-  }
-}
-async function mickeySignOut(){
-  if(!mickeySupabaseClient)return;
-  const {error}=await mickeySupabaseClient.auth.signOut();
-  if(error){if(typeof showToast==='function')showToast('Sign out failed',error.message);return;}
-  mickeyRenderSignedIn(null);
-  mickeyAuthMessage('ออกจากระบบแล้ว กรุณาเข้าสู่ระบบอีกครั้ง');
-  mickeySetAuthButtonsDisabled(false);
-}
-async function mickeyInitAuth(){
-  if(!mickeyAuthConfigured()){
-    mickeyAuthMessage('ต้องตั้งค่า Supabase Project URL และ anon/public key ก่อน แล้วเปิด Google และ Apple Provider ใน Supabase Dashboard',true);
-    mickeySetAuthButtonsDisabled(true);
-    return;
-  }
-  try{
-    mickeySupabaseClient=window.supabase.createClient(MICKEY_SUPABASE_URL,MICKEY_SUPABASE_ANON_KEY,{
-      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
-    });
-    const {data,error}=await mickeySupabaseClient.auth.getSession();
-    if(error)throw error;
-    mickeyRenderSignedIn(data.session?.user||null);
-    if(!data.session?.user)mickeyAuthMessage('เลือก Google หรือ Apple เพื่อเข้าสู่ระบบ');
-    mickeySupabaseClient.auth.onAuthStateChange((_event,session)=>{
-      mickeyRenderSignedIn(session?.user||null);
-      if(session?.user)mickeySetAuthButtonsDisabled(false);
-      else if(document.body.classList.contains('auth-locked'))mickeyAuthMessage('เลือก Google หรือ Apple เพื่อเข้าสู่ระบบ');
-    });
-  }catch(error){
-    mickeyAuthMessage('เริ่มระบบสมาชิกไม่สำเร็จ: '+(error?.message||'ตรวจสอบการตั้งค่า'),true);
-    mickeySetAuthButtonsDisabled(false);
-  }
-}
-
 const DISCORD_USER_ID = "1238721926965493830";
 
 const landing = document.getElementById("landing-page");
@@ -2089,7 +1950,6 @@ function startExperience() {
 function openModal() {
     document.getElementById("donateModal").style.display = "block";
     updateVisitorCount();
-    fetchGuestbookMessages();
     document.body.style.overflow = "hidden";
 }
 
@@ -2109,8 +1969,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* INITIALIZE */
-
-fetchGuestbookMessages();
 
 
 /* MICKEY LAFA ULTIMATE MIX V3 */
@@ -2141,7 +1999,56 @@ function savePersonalNote(){
  localStorage.setItem('mickey_personal_note_v1',el.value);
  const s=document.getElementById('note-status');if(s)s.textContent='บันทึกในอุปกรณ์นี้แล้ว';
 }
-function openOwnerConsole(){if(!mickeyIsOwner){if(typeof showToast==='function')showToast('Owner Only','เมนูนี้สำหรับบัญชีเจ้าของเว็บไซต์เท่านั้น');return;}document.getElementById('ownerOverlay')?.classList.add('show');}
+
+// Supabase configuration. Use the Project URL and anon/publishable key from Supabase.
+const MICKEY_SUPABASE_URL = "https://mickey-lafa.tanutham22.workers.dev";
+const MICKEY_SUPABASE_ANON_KEY = "sb_publishable_MyRXwn4zt1e-KZbFEYuoxQ_aL358Mtm";
+const MICKEY_OWNER_EMAIL = "tanutham22@gmail.com";
+let mickeySupabase = null;
+let mickeyOwnerSession = null;
+
+function mickeyAuthReady(){
+ return window.supabase?.createClient &&
+  /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(MICKEY_SUPABASE_URL) &&
+  (MICKEY_SUPABASE_ANON_KEY.startsWith("sb_publishable_") || MICKEY_SUPABASE_ANON_KEY.startsWith("eyJ")) &&
+  !MICKEY_OWNER_EMAIL.includes("YOUR_");
+}
+function openOwnerConsole(){
+ if(mickeyOwnerSession){document.getElementById('ownerOverlay')?.classList.add('show');return;}
+ document.getElementById('ownerLoginOverlay')?.classList.add('show');
+ const msg=document.getElementById('owner-login-message');
+ if(!mickeyAuthReady() && msg) msg.textContent='ยังไม่ได้ตั้งค่า Supabase URL, Publishable Key และอีเมลเจ้าของเว็บ';
+}
+function closeOwnerLogin(){document.getElementById('ownerLoginOverlay')?.classList.remove('show');}
+async function mickeyOwnerLogin(){
+ const email=document.getElementById('owner-login-email').value.trim().toLowerCase();
+ const password=document.getElementById('owner-login-password').value;
+ const msg=document.getElementById('owner-login-message');
+ const btn=document.getElementById('owner-login-submit');
+ if(!mickeyAuthReady()){msg.textContent='กรุณาตั้งค่า Supabase ในโค้ดก่อน';return;}
+ if(email!==MICKEY_OWNER_EMAIL.toLowerCase()){msg.textContent='อีเมลนี้ไม่มีสิทธิ์ Owner';return;}
+ btn.disabled=true;btn.textContent='กำลังตรวจสอบ...';msg.textContent='';
+ try{
+  if(!mickeySupabase)mickeySupabase=window.supabase.createClient(MICKEY_SUPABASE_URL,MICKEY_SUPABASE_ANON_KEY);
+  const {data,error}=await mickeySupabase.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if((data.user?.email||'').toLowerCase()!==MICKEY_OWNER_EMAIL.toLowerCase()){
+   await mickeySupabase.auth.signOut();throw new Error('บัญชีนี้ไม่มีสิทธิ์ Owner');
+  }
+  mickeyOwnerSession=data.session;
+  closeOwnerLogin();
+  document.getElementById('ownerOverlay')?.classList.add('show');
+  if(typeof showToast==='function')showToast('Owner Login','เข้าสู่ระบบสำเร็จ');
+ }catch(e){msg.textContent=e.message||'เข้าสู่ระบบไม่สำเร็จ';}
+ finally{btn.disabled=false;btn.textContent='เข้าสู่ระบบ';}
+}
+async function mickeyOwnerLogout(){
+ try{if(mickeySupabase)await mickeySupabase.auth.signOut();}catch(e){}
+ mickeyOwnerSession=null;
+ document.getElementById('ownerOverlay')?.classList.remove('show');
+ if(typeof showToast==='function')showToast('Owner Logout','ออกจากระบบแล้ว');
+}
+
 function closeOwnerConsole(){document.getElementById('ownerOverlay')?.classList.remove('show');}
 function applyOwnerProfile(d){
  if(!d)return;const title=document.querySelector('.info h1');const p=document.querySelectorAll('.info > p');
@@ -2167,11 +2074,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  const id=document.getElementById('visitor-passport-id');if(id)id.textContent=vid;
  try{const profile=JSON.parse(localStorage.getItem('mickey_owner_profile_v1')||'null');if(profile)applyOwnerProfile(profile);}catch(e){console.warn('Owner profile data invalid',e);}
 });
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='m'){e.preventDefault();openOwnerConsole();}if(e.key==='Escape'){closeCommandPalette();closeOwnerConsole();}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='m'){e.preventDefault();openOwnerConsole();}if(e.key==='Escape'){closeCommandPalette();closeOwnerConsole();closeOwnerLogin();}});
 
 
 /* ===== MICKEY LAFA ULTIMATE FEATURE PACK JS ===== */
-mickeyInitAuth();
+
 (function(){
  const $=id=>document.getElementById(id);
  const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback;}catch(e){return fallback;}};
@@ -2210,10 +2117,54 @@ mickeyInitAuth();
  updateAchievements();$('analytics-visits')&&($('analytics-visits').textContent=visits);$('analytics-sections')&&($('analytics-sections').textContent=seen.length);
  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)recordSection(e.target.id);}),{threshold:.25});['projects-section','music-visualizer','memory-gallery','achievement-system','system-status','global-guestbook','visitor-analytics','life-timeline','mickey-ai'].forEach(id=>{const el=$(id);if(el)io.observe(el);});}
 
- // Local-only Guestbook, clearly marked as not globally synchronized.
- const gbKey='mickey_global_guestbook_local_v1';let gb=safeRead(gbKey,[]);
- function renderGB(){const root=$('global-gb-list');if(!root)return;root.innerHTML='';if(!gb.length){root.textContent='ยังไม่มีข้อความ — เป็นคนแรกที่ฝากข้อความได้เลย';return;}gb.slice(0,20).forEach(item=>{const row=document.createElement('div');row.className='ultimate-card';const name=document.createElement('b');name.textContent=item.name;name.style.fontSize='11px';const msg=document.createElement('p');msg.textContent=item.message;msg.style.marginTop='5px';const date=document.createElement('small');date.textContent=new Date(item.date).toLocaleString('th-TH');date.style.cssText='display:block;color:#7f8aa5;font-size:8px;margin-top:6px';row.append(name,msg,date);root.appendChild(row);});}
- window.submitLocalGuestbook=function(){const name=$('global-gb-name')?.value.trim(),message=$('global-gb-message')?.value.trim();if(!name||!message){alert('กรุณากรอกชื่อและข้อความ');return;}if(name.length>40||message.length>300){alert('ข้อความยาวเกินกำหนด');return;}gb.unshift({name,message,date:new Date().toISOString()});gb=gb.slice(0,50);safeWrite(gbKey,gb);$('global-gb-name').value='';$('global-gb-message').value='';renderGB();unlock('guestbook');};renderGB();
+ // Online Guestbook: shared across all visitors through Supabase.
+ const GUESTBOOK_TABLE='mickey_guestbook';
+ let guestbookBusy=false;
+ function guestbookClient(){
+  if(!window.supabase?.createClient)throw new Error('โหลด Supabase ไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ');
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(MICKEY_SUPABASE_URL)||!MICKEY_SUPABASE_ANON_KEY||MICKEY_SUPABASE_ANON_KEY.includes('YOUR_'))
+   throw new Error('ยังไม่ได้ตั้งค่า Supabase URL และ anon/publishable key');
+  if(!window.__mickeyGuestbookClient)window.__mickeyGuestbookClient=window.supabase.createClient(MICKEY_SUPABASE_URL,MICKEY_SUPABASE_ANON_KEY);
+  return window.__mickeyGuestbookClient;
+ }
+ function guestbookStatus(message,isError=false){const el=$('global-gb-status');if(el){el.textContent=message;el.style.color=isError?'#ff8585':'#8ea0bd';}}
+ function renderGB(items){
+  const root=$('global-gb-list');if(!root)return;root.replaceChildren();
+  if(!items.length){root.textContent='ยังไม่มีข้อความ — เป็นคนแรกที่ฝากข้อความได้เลย';return;}
+  items.forEach(item=>{
+   const row=document.createElement('div');row.className='ultimate-card';
+   const name=document.createElement('b');name.textContent=item.name;name.style.fontSize='11px';
+   const msg=document.createElement('p');msg.textContent=item.message;msg.style.marginTop='5px';
+   const date=document.createElement('small');const d=new Date(item.created_at);date.textContent=Number.isNaN(d.getTime())?'':d.toLocaleString('th-TH');date.style.cssText='display:block;color:#7f8aa5;font-size:8px;margin-top:6px';
+   row.append(name,msg,date);root.appendChild(row);
+  });
+ }
+ async function loadOnlineGuestbook(){
+  const root=$('global-gb-list');if(root)root.textContent='กำลังโหลดข้อความ...';
+  try{
+   const {data,error}=await guestbookClient().from(GUESTBOOK_TABLE).select('id,name,message,created_at').order('created_at',{ascending:false}).limit(50);
+   if(error)throw error;renderGB(data||[]);guestbookStatus('ข้อความออนไลน์อัปเดตแล้ว');
+  }catch(error){if(root)root.textContent='ยังโหลดข้อความไม่ได้';guestbookStatus(error.message||'โหลดข้อความไม่สำเร็จ กรุณาตรวจสอบการตั้งค่าฐานข้อมูล',true);}
+ }
+ window.submitLocalGuestbook=async function(){
+  if(guestbookBusy)return;
+  const name=$('global-gb-name')?.value.trim()||'',message=$('global-gb-message')?.value.trim()||'';
+  if(!name||!message){guestbookStatus('กรุณากรอกชื่อและข้อความให้ครบ',true);return;}
+  if(name.length>40||message.length>300){guestbookStatus('ชื่อหรือข้อความยาวเกินกำหนด',true);return;}
+  const button=document.querySelector('#global-guestbook button[onclick="submitLocalGuestbook()"]');
+  guestbookBusy=true;if(button){button.disabled=true;button.textContent='กำลังส่ง...';}
+  try{
+   const {error}=await guestbookClient().from(GUESTBOOK_TABLE).insert([{name,message}]);
+   if(error)throw error;
+   $('global-gb-name').value='';$('global-gb-message').value='';
+   guestbookStatus('ส่งข้อความสำเร็จ! ข้อความนี้จะแสดงให้ผู้เข้าชมทุกคนเห็น');
+   await loadOnlineGuestbook();unlock('guestbook');
+  }catch(error){guestbookStatus(error.message||'ส่งข้อความไม่สำเร็จ กรุณาลองใหม่',true);}
+  finally{guestbookBusy=false;if(button){button.disabled=false;button.innerHTML='<i class="fa-solid fa-paper-plane"></i> ส่งข้อความ';}}
+ };
+ loadOnlineGuestbook();
+ // Refresh shared messages periodically while the page is open.
+ setInterval(()=>{if(!document.hidden)loadOnlineGuestbook();},30000);
 
  // Life Timeline custom entries are local to this browser.
  const timelineKey='mickey_timeline_v1';let timeline=safeRead(timelineKey,[]);
@@ -2223,7 +2174,7 @@ mickeyInitAuth();
  // Mickey Assistant: local FAQ responses, no remote AI or API key.
  const chatLog=$('mickey-chat-log');
  function addChat(text,isUser){const b=document.createElement('div');b.className='chat-bubble'+(isUser?' user':'');b.textContent=text;chatLog?.appendChild(b);if(chatLog)chatLog.scrollTop=chatLog.scrollHeight;}
- function answerMickey(q){const t=q.toLowerCase();if(t.includes('ใคร')||t.includes('mickey'))return 'Mickey Lafa คือเจ้าของโปรไฟล์นี้ มีข้อมูลแนะนำตัว DEV: IBO / RECYCLE / Spiral X Community / Moni Shop';if(t.includes('ติดต่อ')||t.includes('ช่องทาง'))return 'ช่องทางที่มีบนเว็บ: Discord community, TikTok @mickey019191 และ Instagram @uup_zze12';if(t.includes('เพลง')||t.includes('spotify'))return 'ส่วน Live Music Visualizer อ่านสถานะเพลงที่แชร์ผ่าน Discord Lanyard และแสดงเอฟเฟกต์เท่านั้น ไม่ได้สตรีมเสียงเพลง';if(t.includes('เว็บ')||t.includes('ฟีเจอร์'))return 'เว็บมีโปรไฟล์, Discord Presence, Spotify status, Command Center, Theme Studio, Gallery, Guestbook, Timeline, Analytics และส่วนอื่น ๆ';if(t.includes('github')||t.includes('โฮสต์'))return 'เว็บไซต์นี้ออกแบบเป็น Static HTML/CSS/JavaScript เพื่อใช้งานบน GitHub Pages';if(t.includes('guestbook')||t.includes('ข้อความ'))return 'Guestbook เวอร์ชันนี้เก็บข้อมูลใน Local Storage ของเบราว์เซอร์ จึงยังไม่ซิงก์ข้ามอุปกรณ์';return 'ฉันเป็นผู้ช่วยออฟไลน์ของ Mickey Lafa ลองถามเกี่ยวกับโปรไฟล์ ช่องทางติดต่อ Spotify ฟีเจอร์เว็บไซต์ หรือ GitHub Pages ได้เลย';}
+ function answerMickey(q){const t=q.toLowerCase();if(t.includes('ใคร')||t.includes('mickey'))return 'Mickey Lafa คือเจ้าของโปรไฟล์นี้ มีข้อมูลแนะนำตัว DEV: IBO / RECYCLE / Spiral X Community / Moni Shop';if(t.includes('ติดต่อ')||t.includes('ช่องทาง'))return 'ช่องทางที่มีบนเว็บ: Discord community, TikTok @mickey019191 และ Instagram @uup_zze12';if(t.includes('เพลง')||t.includes('spotify'))return 'ส่วน Live Music Visualizer อ่านสถานะเพลงที่แชร์ผ่าน Discord Lanyard และแสดงเอฟเฟกต์เท่านั้น ไม่ได้สตรีมเสียงเพลง';if(t.includes('เว็บ')||t.includes('ฟีเจอร์'))return 'เว็บมีโปรไฟล์, Discord Presence, Spotify status, Command Center, Theme Studio, Gallery, Guestbook, Timeline, Analytics และส่วนอื่น ๆ';if(t.includes('github')||t.includes('โฮสต์'))return 'เว็บไซต์นี้ออกแบบเป็น Static HTML/CSS/JavaScript เพื่อใช้งานบน GitHub Pages';if(t.includes('guestbook')||t.includes('ข้อความ'))return 'Guestbook ใช้ฐานข้อมูลออนไลน์ Supabase เมื่อเจ้าของเว็บตั้งค่า URL, key และตารางเรียบร้อยแล้ว';return 'ฉันเป็นผู้ช่วยออฟไลน์ของ Mickey Lafa ลองถามเกี่ยวกับโปรไฟล์ ช่องทางติดต่อ Spotify ฟีเจอร์เว็บไซต์ หรือ GitHub Pages ได้เลย';}
  window.sendMickeyAI=function(){const el=$('mickey-chat-input'),q=(el?.value||'').trim();if(!q)return;addChat(q,true);addChat(answerMickey(q),false);el.value='';};window.askMickeyQuick=function(q){addChat(q,true);addChat(answerMickey(q),false);};$('mickey-chat-input')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendMickeyAI();});
 
  // Identity card utilities
